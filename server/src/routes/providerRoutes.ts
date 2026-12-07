@@ -27,7 +27,7 @@ providerRouter.post('/key', (req, res) => {
     return res.status(400).json({ error: 'Provider and key are required' });
   }
 
-  const validProviders: AIProvider[] = ['openai', 'anthropic', 'google', 'groq', 'deepseek'];
+  const validProviders: AIProvider[] = ['openai', 'anthropic', 'google', 'groq', 'deepseek', 'pollinations'];
   if (!validProviders.includes(provider as AIProvider)) {
     return res.status(400).json({ error: 'Invalid provider' });
   }

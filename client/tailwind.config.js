@@ -13,28 +13,45 @@ export default {
         card: 'hsl(var(--card))',
         'card-foreground': 'hsl(var(--card-foreground))',
         primary: {
-          DEFAULT: '#10a37f', // refined emerald/teal accent
-          dark: '#0d8c6c',
-          light: '#e6f7f3',
+          DEFAULT: '#E50914', // Bold Red
+          dark: '#B20710',    // Secondary Dark Red
+          hover: '#F40612',   // Vibrant Red Hover
+          light: '#FF4D58',   // Soft Red Accent
+          glow: 'rgba(229, 9, 20, 0.35)',
+        },
+        brand: {
+          black: '#000000',      // Deep Black
+          charcoal: '#111111',   // Dark Charcoal
+          card: '#181818',       // Card Background
+          cardHover: '#202020',
+          border: '#2A2A2A',     // Subtle Dark Grey Border
+          borderLight: '#383838',
+          red: '#E50914',        // Primary Bold Red
+          darkRed: '#B20710',    // Secondary Dark Red
+          softGrey: '#A0A0A0',   // Secondary Text
+          dimGrey: '#737373',
+          white: '#FFFFFF',      // Primary Text
         },
         accent: {
-          DEFAULT: '#3b82f6',
-          purple: '#8b5cf6',
+          DEFAULT: '#E50914',
+          purple: '#9333ea',
           amber: '#f59e0b',
-          rose: '#f43f5e',
+          rose: '#E50914',
         },
         charcoal: {
-          50: '#f8fafc',
-          100: '#f1f5f9',
-          200: '#e2e8f0',
-          300: '#cbd5e1',
-          400: '#94a3b8',
-          500: '#64748b',
-          600: '#475569',
-          700: '#334155',
-          800: '#1e293b',
-          900: '#0f172a',
-          950: '#080d1a',
+          50: '#F5F5F5',
+          100: '#FFFFFF', // primary text white
+          200: '#E5E5E5',
+          300: '#CCCCCC',
+          400: '#A0A0A0', // soft grey secondary text
+          500: '#737373',
+          600: '#525252',
+          700: '#2A2A2A', // borders
+          750: '#202020',
+          800: '#181818', // card background
+          850: '#141414',
+          900: '#111111', // dark charcoal secondary background
+          950: '#000000', // deep black primary background
         }
       },
       fontFamily: {
@@ -58,10 +75,12 @@ export default {
         ],
       },
       boxShadow: {
-        'subtle': '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
-        'premium': '0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.02)',
-        'elevated': '0 10px 30px -4px rgba(0, 0, 0, 0.1), 0 4px 12px -2px rgba(0, 0, 0, 0.05)',
-        'glow': '0 0 25px -5px rgba(16, 163, 127, 0.15)',
+        'subtle': '0 1px 3px 0 rgba(0, 0, 0, 0.7)',
+        'premium': '0 4px 20px -2px rgba(0, 0, 0, 0.8), 0 2px 6px -1px rgba(0, 0, 0, 0.6)',
+        'elevated': '0 10px 30px -4px rgba(0, 0, 0, 0.9), 0 4px 12px -2px rgba(0, 0, 0, 0.8)',
+        'glow': '0 0 25px -4px rgba(229, 9, 20, 0.45)',
+        'glow-sm': '0 0 15px -3px rgba(229, 9, 20, 0.35)',
+        'glow-lg': '0 0 40px -5px rgba(229, 9, 20, 0.55)',
       },
       animation: {
         'pulse-subtle': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',

@@ -91,24 +91,24 @@ export const WorkspacesView: React.FC<WorkspacesViewProps> = ({ models, onLaunch
   };
 
   return (
-    <div className="flex-1 flex flex-col h-full bg-charcoal-900/60 overflow-y-auto p-4 md:p-8">
+    <div className="flex-1 flex flex-col h-full bg-black text-white overflow-y-auto p-4 md:p-8">
       <div className="max-w-5xl mx-auto w-full">
         {/* Header */}
         <div className="mb-6">
-          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold border border-primary/20 mb-3">
+          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-[#E50914]/10 text-[#E50914] text-xs font-semibold border border-[#E50914]/30 mb-3 shadow-glow-sm">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Dedicated AI Workspaces</span>
           </div>
           <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
             Specialized AI Studios
           </h2>
-          <p className="text-xs md:text-sm text-charcoal-400 mt-1">
+          <p className="text-xs md:text-sm text-[#A0A0A0] mt-1">
             Purpose-built environments pre-configured with prompt scaffolds and model pairings.
           </p>
         </div>
 
         {/* Tab Selector */}
-        <div className="flex items-center space-x-2 border-b border-charcoal-800 pb-3 mb-6 overflow-x-auto">
+        <div className="flex items-center space-x-2 border-b border-[#2A2A2A] pb-3 mb-6 overflow-x-auto">
           {[
             { id: 'code', label: 'Code Architect', icon: Code2, model: 'Claude 3.5 Sonnet' },
             { id: 'writer', label: 'Content Crafter', icon: PenTool, model: 'Claude 3.5 Sonnet' },
@@ -123,13 +123,13 @@ export const WorkspacesView: React.FC<WorkspacesViewProps> = ({ models, onLaunch
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap ${
                   isActive
-                    ? 'bg-charcoal-800 text-white border border-charcoal-700 shadow-subtle'
-                    : 'text-charcoal-400 hover:text-charcoal-200 hover:bg-charcoal-900'
+                    ? 'bg-[#181818] text-white border border-[#2A2A2A] shadow-glow-sm'
+                    : 'text-[#A0A0A0] hover:text-white hover:bg-[#111111]'
                 }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? 'text-primary' : 'text-charcoal-500'}`} />
+                <Icon className={`w-4 h-4 ${isActive ? 'text-[#E50914]' : 'text-[#737373]'}`} />
                 <span>{tab.label}</span>
-                <span className="text-[10px] text-charcoal-500 font-mono hidden sm:inline">
+                <span className="text-[10px] text-[#737373] font-mono hidden sm:inline">
                   ({tab.model})
                 </span>
               </button>
@@ -139,14 +139,14 @@ export const WorkspacesView: React.FC<WorkspacesViewProps> = ({ models, onLaunch
 
         {/* Tab 1: Code Architect */}
         {activeTab === 'code' && (
-          <div className="rounded-2xl bg-charcoal-950 border border-charcoal-800 p-5 shadow-elevated space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-charcoal-800/80">
+          <div className="rounded-2xl bg-[#181818] border border-[#2A2A2A] p-5 shadow-elevated space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#2A2A2A]">
               <div>
                 <h3 className="text-sm font-bold text-white flex items-center space-x-2">
-                  <Terminal className="w-4 h-4 text-primary" />
+                  <Terminal className="w-4 h-4 text-[#E50914]" />
                   <span>Code Architect & Complexity Optimizer</span>
                 </h3>
-                <p className="text-xs text-charcoal-400 mt-0.5">
+                <p className="text-xs text-[#A0A0A0] mt-0.5">
                   Powered by Claude 3.5 Sonnet & DeepSeek R1 for algorithmic precision.
                 </p>
               </div>
@@ -155,7 +155,7 @@ export const WorkspacesView: React.FC<WorkspacesViewProps> = ({ models, onLaunch
               <select
                 value={codeLang}
                 onChange={(e) => setCodeLang(e.target.value)}
-                className="bg-charcoal-900 border border-charcoal-750 text-xs text-charcoal-200 px-3 py-1.5 rounded-xl focus:outline-none focus:border-primary"
+                className="bg-black border border-[#2A2A2A] text-xs text-white px-3 py-1.5 rounded-xl focus:outline-none focus:border-primary"
               >
                 {['TypeScript', 'JavaScript', 'Python', 'Go', 'Rust', 'SQL', 'C++'].map((l) => (
                   <option key={l} value={l}>{l}</option>
@@ -174,10 +174,10 @@ export const WorkspacesView: React.FC<WorkspacesViewProps> = ({ models, onLaunch
                 <button
                   key={t.id}
                   onClick={() => setCodeTask(t.id as any)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                     codeTask === t.id
-                      ? 'bg-primary text-white'
-                      : 'bg-charcoal-900 text-charcoal-400 hover:text-charcoal-200'
+                      ? 'bg-primary text-white shadow-glow-sm font-semibold'
+                      : 'bg-[#111111] text-[#A0A0A0] hover:text-white hover:bg-[#202020]'
                   }`}
                 >
                   {t.label}
@@ -187,21 +187,21 @@ export const WorkspacesView: React.FC<WorkspacesViewProps> = ({ models, onLaunch
 
             {/* Code Textarea */}
             <div>
-              <label className="block text-[11px] font-semibold text-charcoal-400 uppercase tracking-wider mb-1.5">
+              <label className="block text-[11px] font-semibold text-[#A0A0A0] uppercase tracking-wider mb-1.5">
                 Target Source Code:
               </label>
               <textarea
                 value={codeSnippet}
                 onChange={(e) => setCodeSnippet(e.target.value)}
                 rows={10}
-                className="w-full bg-charcoal-900 font-mono text-xs text-charcoal-200 p-4 rounded-xl border border-charcoal-800 focus:outline-none focus:border-primary resize-none leading-relaxed"
+                className="w-full bg-black font-mono text-xs text-[#CCCCCC] p-4 rounded-xl border border-[#2A2A2A] focus:outline-none focus:border-primary resize-none leading-relaxed"
               />
             </div>
 
             <div className="flex justify-end pt-2">
               <button
                 onClick={handleLaunchCode}
-                className="flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-semibold shadow-glow transition-all"
+                className="flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-hover active:bg-primary-dark text-white text-xs font-bold shadow-glow transition-all hover:scale-105"
               >
                 <span>Execute Code Architecture Analysis</span>
                 <ArrowRight className="w-4 h-4" />
@@ -212,38 +212,38 @@ export const WorkspacesView: React.FC<WorkspacesViewProps> = ({ models, onLaunch
 
         {/* Tab 2: Content Crafter */}
         {activeTab === 'writer' && (
-          <div className="rounded-2xl bg-charcoal-950 border border-charcoal-800 p-5 shadow-elevated space-y-4">
+          <div className="rounded-2xl bg-[#181818] border border-[#2A2A2A] p-5 shadow-elevated space-y-4">
             <div>
               <h3 className="text-sm font-bold text-white flex items-center space-x-2">
-                <PenTool className="w-4 h-4 text-primary" />
+                <PenTool className="w-4 h-4 text-[#E50914]" />
                 <span>Long-Form Content Crafter</span>
               </h3>
-              <p className="text-xs text-charcoal-400 mt-0.5">
+              <p className="text-xs text-[#A0A0A0] mt-0.5">
                 Writes with natural cadence, depth, and punch—without generic corporate clichés.
               </p>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-charcoal-300 mb-1.5">
+              <label className="block text-xs font-semibold text-[#E5E5E5] mb-1.5">
                 Core Topic or Narrative Premise:
               </label>
               <input
                 type="text"
                 value={writerTopic}
                 onChange={(e) => setWriterTopic(e.target.value)}
-                className="w-full bg-charcoal-900 rounded-xl border border-charcoal-750 px-3.5 py-2 text-xs text-charcoal-100 focus:outline-none focus:border-primary"
+                className="w-full bg-black rounded-xl border border-[#2A2A2A] px-3.5 py-2 text-xs text-white focus:outline-none focus:border-primary"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-charcoal-300 mb-1.5">
+                <label className="block text-xs font-semibold text-[#E5E5E5] mb-1.5">
                   Format Type:
                 </label>
                 <select
                   value={writerFormat}
                   onChange={(e) => setWriterFormat(e.target.value as any)}
-                  className="w-full bg-charcoal-900 rounded-xl border border-charcoal-750 px-3 py-2 text-xs text-charcoal-200 focus:outline-none focus:border-primary"
+                  className="w-full bg-black rounded-xl border border-[#2A2A2A] px-3 py-2 text-xs text-white focus:outline-none focus:border-primary"
                 >
                   <option value="announcement">Product Launch Announcement</option>
                   <option value="blog">Technical Engineering Blog Post</option>
@@ -253,14 +253,14 @@ export const WorkspacesView: React.FC<WorkspacesViewProps> = ({ models, onLaunch
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-charcoal-300 mb-1.5">
+                <label className="block text-xs font-semibold text-[#E5E5E5] mb-1.5">
                   Tone & Perspective:
                 </label>
                 <input
                   type="text"
                   value={writerTone}
                   onChange={(e) => setWriterTone(e.target.value)}
-                  className="w-full bg-charcoal-900 rounded-xl border border-charcoal-750 px-3 py-2 text-xs text-charcoal-100 focus:outline-none focus:border-primary"
+                  className="w-full bg-black rounded-xl border border-[#2A2A2A] px-3 py-2 text-xs text-white focus:outline-none focus:border-primary"
                 />
               </div>
             </div>
@@ -268,7 +268,7 @@ export const WorkspacesView: React.FC<WorkspacesViewProps> = ({ models, onLaunch
             <div className="flex justify-end pt-2">
               <button
                 onClick={handleLaunchWriter}
-                className="flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-semibold shadow-glow transition-all"
+                className="flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-hover active:bg-primary-dark text-white text-xs font-bold shadow-glow transition-all hover:scale-105"
               >
                 <span>Generate Content Draft</span>
                 <ArrowRight className="w-4 h-4" />
@@ -279,31 +279,31 @@ export const WorkspacesView: React.FC<WorkspacesViewProps> = ({ models, onLaunch
 
         {/* Tab 3: Deep Research Synthesizer */}
         {activeTab === 'research' && (
-          <div className="rounded-2xl bg-charcoal-950 border border-charcoal-800 p-5 shadow-elevated space-y-4">
+          <div className="rounded-2xl bg-[#181818] border border-[#2A2A2A] p-5 shadow-elevated space-y-4">
             <div>
               <h3 className="text-sm font-bold text-white flex items-center space-x-2">
-                <SearchCheck className="w-4 h-4 text-primary" />
+                <SearchCheck className="w-4 h-4 text-[#E50914]" />
                 <span>Deep Research Synthesizer</span>
               </h3>
-              <p className="text-xs text-charcoal-400 mt-0.5">
-                Leverages Gemini 1.5 Pro's 2,000,000 token context window for comprehensive cross-field inquiry.
+              <p className="text-xs text-[#A0A0A0] mt-0.5">
+                Leverages Gemini 1.5 Pro&apos;s 2,000,000 token context window for comprehensive cross-field inquiry.
               </p>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-charcoal-300 mb-1.5">
+              <label className="block text-xs font-semibold text-[#E5E5E5] mb-1.5">
                 Research Inquiry or Problem Statement:
               </label>
               <textarea
                 value={researchTopic}
                 onChange={(e) => setResearchTopic(e.target.value)}
                 rows={3}
-                className="w-full bg-charcoal-900 rounded-xl border border-charcoal-750 p-3 text-xs text-charcoal-100 focus:outline-none focus:border-primary resize-none leading-relaxed"
+                className="w-full bg-black rounded-xl border border-[#2A2A2A] p-3 text-xs text-white focus:outline-none focus:border-primary resize-none leading-relaxed"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-charcoal-300 mb-1.5">
+              <label className="block text-xs font-semibold text-[#E5E5E5] mb-1.5">
                 Depth of Synthesis:
               </label>
               <div className="flex gap-2">
@@ -315,10 +315,10 @@ export const WorkspacesView: React.FC<WorkspacesViewProps> = ({ models, onLaunch
                   <button
                     key={d.id}
                     onClick={() => setResearchDepth(d.id as any)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                       researchDepth === d.id
-                        ? 'bg-primary text-white'
-                        : 'bg-charcoal-900 text-charcoal-400 hover:text-charcoal-200'
+                        ? 'bg-primary text-white shadow-glow-sm font-semibold'
+                        : 'bg-[#111111] text-[#A0A0A0] hover:text-white hover:bg-[#202020]'
                     }`}
                   >
                     {d.label}
@@ -330,7 +330,7 @@ export const WorkspacesView: React.FC<WorkspacesViewProps> = ({ models, onLaunch
             <div className="flex justify-end pt-2">
               <button
                 onClick={handleLaunchResearch}
-                className="flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-semibold shadow-glow transition-all"
+                className="flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-hover active:bg-primary-dark text-white text-xs font-bold shadow-glow transition-all hover:scale-105"
               >
                 <span>Synthesize Research Dossier</span>
                 <ArrowRight className="w-4 h-4" />
@@ -341,19 +341,19 @@ export const WorkspacesView: React.FC<WorkspacesViewProps> = ({ models, onLaunch
 
         {/* Tab 4: Document Summarizer */}
         {activeTab === 'summarizer' && (
-          <div className="rounded-2xl bg-charcoal-950 border border-charcoal-800 p-5 shadow-elevated space-y-4">
+          <div className="rounded-2xl bg-[#181818] border border-[#2A2A2A] p-5 shadow-elevated space-y-4">
             <div>
               <h3 className="text-sm font-bold text-white flex items-center space-x-2">
-                <FileSpreadsheet className="w-4 h-4 text-primary" />
+                <FileSpreadsheet className="w-4 h-4 text-[#E50914]" />
                 <span>Document & Notes Summarizer</span>
               </h3>
-              <p className="text-xs text-charcoal-400 mt-0.5">
+              <p className="text-xs text-[#A0A0A0] mt-0.5">
                 Condenses dense transcripts, whitepapers, or meeting notes into actionable summaries.
               </p>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-charcoal-300 mb-1.5">
+              <label className="block text-xs font-semibold text-[#E5E5E5] mb-1.5">
                 Paste Document or Transcript:
               </label>
               <textarea
@@ -361,12 +361,12 @@ export const WorkspacesView: React.FC<WorkspacesViewProps> = ({ models, onLaunch
                 onChange={(e) => setDocContent(e.target.value)}
                 placeholder="Paste contract, meeting notes, project requirements or report here..."
                 rows={8}
-                className="w-full bg-charcoal-900 rounded-xl border border-charcoal-750 p-3 text-xs text-charcoal-100 focus:outline-none focus:border-primary resize-none leading-relaxed"
+                className="w-full bg-black rounded-xl border border-[#2A2A2A] p-3 text-xs text-white placeholder-[#737373] focus:outline-none focus:border-primary resize-none leading-relaxed"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-charcoal-300 mb-1.5">
+              <label className="block text-xs font-semibold text-[#E5E5E5] mb-1.5">
                 Desired Output Format:
               </label>
               <div className="flex gap-2">
@@ -378,10 +378,10 @@ export const WorkspacesView: React.FC<WorkspacesViewProps> = ({ models, onLaunch
                   <button
                     key={f.id}
                     onClick={() => setSummaryFormat(f.id as any)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                       summaryFormat === f.id
-                        ? 'bg-primary text-white'
-                        : 'bg-charcoal-900 text-charcoal-400 hover:text-charcoal-200'
+                        ? 'bg-primary text-white shadow-glow-sm font-semibold'
+                        : 'bg-[#111111] text-[#A0A0A0] hover:text-white hover:bg-[#202020]'
                     }`}
                   >
                     {f.label}
@@ -393,7 +393,7 @@ export const WorkspacesView: React.FC<WorkspacesViewProps> = ({ models, onLaunch
             <div className="flex justify-end pt-2">
               <button
                 onClick={handleLaunchSummarizer}
-                className="flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-semibold shadow-glow transition-all"
+                className="flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-hover active:bg-primary-dark text-white text-xs font-bold shadow-glow transition-all hover:scale-105"
               >
                 <span>Summarize Document</span>
                 <ArrowRight className="w-4 h-4" />

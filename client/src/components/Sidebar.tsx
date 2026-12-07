@@ -19,9 +19,12 @@ import {
   Sun,
   Moon,
   Sparkles,
-  Download
+  Download,
+  User as UserIcon,
+  ShieldCheck,
+  LogIn
 } from 'lucide-react';
-import { Conversation, ActiveView } from '../types';
+import { Conversation, ActiveView, User } from '../types';
 
 interface SidebarProps {
   conversations: Conversation[];
@@ -38,6 +41,8 @@ interface SidebarProps {
   isDarkMode: boolean;
   onToggleTheme: () => void;
   onOpenSettings: () => void;
+  currentUser?: User | null;
+  onOpenAuth: () => void;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -55,6 +60,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
   isDarkMode,
   onToggleTheme,
   onOpenSettings,
+  currentUser,
+  onOpenAuth,
 }) => {
   const [searchFilter, setSearchFilter] = useState('');
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -109,15 +116,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
     { id: 'workspaces', label: 'Specialized Studios', icon: Wrench },
     { id: 'prompts', label: 'Prompt Library', icon: BookOpen },
     { id: 'analytics', label: 'Usage & Costs', icon: BarChart3 },
+    { id: 'auth', label: currentUser ? 'My Account' : 'Sign In / Register', icon: UserIcon, badge: currentUser ? 'Pro' : undefined },
   ];
 
   if (isCollapsed) {
     return (
-      <aside className="w-16 h-screen flex flex-col justify-between items-center py-4 bg-charcoal-950 border-r border-charcoal-800/80 select-none z-30">
+      <aside className="w-16 h-screen flex flex-col justify-between items-center py-4 bg-black border-r border-[#2A2A2A] select-none z-30">
         <div className="flex flex-col items-center space-y-4">
           <div
             onClick={onToggleCollapse}
-            className="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-emerald-400 flex items-center justify-center text-white font-bold cursor-pointer shadow-glow"
+            className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#B20710] to-[#E50914] flex items-center justify-center text-white font-bold cursor-pointer shadow-glow transition-transform hover:scale-105"
             title="Expand Sidebar"
           >
             <Sparkles className="w-5 h-5" />
@@ -125,13 +133,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
           <button
             onClick={onNewChat}
-            className="w-10 h-10 rounded-xl bg-primary hover:bg-primary-dark text-white flex items-center justify-center transition-colors shadow-subtle"
+            className="w-10 h-10 rounded-xl bg-primary hover:bg-primary-hover active:bg-primary-dark text-white flex items-center justify-center transition-all shadow-glow hover:scale-105"
             title="New Chat (Ctrl+N)"
           >
             <Plus className="w-5 h-5" />
           </button>
 
-          <div className="w-8 h-[1px] bg-charcoal-800 my-2" />
+          <div className="w-8 h-[1px] bg-[#2A2A2A] my-2" />
 
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -140,10 +148,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <button
                 key={item.id}
                 onClick={() => onSelectView(item.id as ActiveView)}
-                className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
+                className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all ${
                   isActive
-                    ? 'bg-charcoal-800 text-primary border border-charcoal-700'
-                    : 'text-charcoal-400 hover:text-charcoal-200 hover:bg-charcoal-900'
+                    ? 'bg-[#181818] text-[#E50914] border border-[#2A2A2A] shadow-glow-sm'
+                    : 'text-[#A0A0A0] hover:text-white hover:bg-[#181818]'
                 }`}
                 title={item.label}
               >
@@ -154,23 +162,41 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         <div className="flex flex-col items-center space-y-3">
+          {currentUser ? (
+            <button
+              onClick={onOpenAuth}
+              className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#B20710] to-[#E50914] text-white flex items-center justify-center font-bold text-xs shadow-glow-sm"
+              title={`Signed in as ${currentUser.name || currentUser.email}`}
+            >
+              {currentUser.name ? currentUser.name.charAt(0).toUpperCase() : currentUser.email.charAt(0).toUpperCase()}
+            </button>
+          ) : (
+            <button
+              onClick={onOpenAuth}
+              className="w-10 h-10 rounded-xl text-[#A0A0A0] hover:text-[#E50914] hover:bg-[#181818] flex items-center justify-center transition-colors"
+              title="Sign In with Email"
+            >
+              <LogIn className="w-4 h-4" />
+            </button>
+          )}
+
           <button
             onClick={onToggleTheme}
-            className="w-10 h-10 rounded-xl text-charcoal-400 hover:text-charcoal-200 hover:bg-charcoal-900 flex items-center justify-center transition-colors"
+            className="w-10 h-10 rounded-xl text-[#A0A0A0] hover:text-white hover:bg-[#181818] flex items-center justify-center transition-colors"
             title="Toggle Light / Dark Mode"
           >
             {isDarkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
           <button
             onClick={onOpenSettings}
-            className="w-10 h-10 rounded-xl text-charcoal-400 hover:text-charcoal-200 hover:bg-charcoal-900 flex items-center justify-center transition-colors"
+            className="w-10 h-10 rounded-xl text-[#A0A0A0] hover:text-white hover:bg-[#181818] flex items-center justify-center transition-colors"
             title="Settings & API Keys"
           >
             <Settings className="w-5 h-5" />
           </button>
           <button
             onClick={onToggleCollapse}
-            className="w-8 h-8 rounded-lg text-charcoal-500 hover:text-charcoal-300 flex items-center justify-center transition-colors"
+            className="w-8 h-8 rounded-lg text-[#737373] hover:text-white flex items-center justify-center transition-colors"
             title="Expand Sidebar"
           >
             <ChevronRight className="w-4 h-4" />
@@ -184,7 +210,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     if (list.length === 0) return null;
     return (
       <div className="mb-4">
-        <div className="px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-charcoal-500">
+        <div className="px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#737373]">
           {title}
         </div>
         <div className="space-y-0.5">
@@ -201,8 +227,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 }}
                 className={`group relative flex items-center justify-between px-3 py-2 rounded-xl text-xs cursor-pointer transition-all ${
                   isSelected
-                    ? 'bg-charcoal-800/90 text-white font-medium border border-charcoal-700/60 shadow-subtle'
-                    : 'text-charcoal-300 hover:bg-charcoal-900 hover:text-charcoal-100'
+                    ? 'bg-[#181818] text-white font-medium border border-[#2A2A2A] shadow-subtle'
+                    : 'text-[#CCCCCC] hover:bg-[#111111] hover:text-white'
                 }`}
               >
                 {isEditing ? (
@@ -212,7 +238,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       value={editTitle}
                       onChange={(e) => setEditTitle(e.target.value)}
                       onClick={(e) => e.stopPropagation()}
-                      className="flex-1 bg-charcoal-950 border border-primary px-2 py-0.5 rounded text-xs text-white focus:outline-none"
+                      className="flex-1 bg-black border border-primary px-2 py-0.5 rounded text-xs text-white focus:outline-none"
                       autoFocus
                     />
                     <button
@@ -226,7 +252,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         e.stopPropagation();
                         setEditingId(null);
                       }}
-                      className="p-1 hover:text-rose-400"
+                      className="p-1 hover:text-[#E50914]"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -234,7 +260,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 ) : (
                   <>
                     <div className="flex items-center space-x-2 truncate pr-2 flex-1">
-                      {c.pinned && <Pin className="w-3 h-3 text-primary flex-shrink-0 fill-primary/30" />}
+                      {c.pinned && <Pin className="w-3 h-3 text-[#E50914] flex-shrink-0 fill-[#E50914]/30" />}
                       <span className="truncate">{c.title}</span>
                     </div>
 
@@ -246,21 +272,21 @@ export const Sidebar: React.FC<SidebarProps> = ({
                           onTogglePinConversation(c.id);
                         }}
                         title={c.pinned ? 'Unpin' : 'Pin to top'}
-                        className="p-1 hover:bg-charcoal-700/70 rounded text-charcoal-400 hover:text-primary transition-colors"
+                        className="p-1 hover:bg-[#202020] rounded text-[#A0A0A0] hover:text-[#E50914] transition-colors"
                       >
                         <Pin className="w-3 h-3" />
                       </button>
                       <button
                         onClick={(e) => handleStartRename(c, e)}
                         title="Rename"
-                        className="p-1 hover:bg-charcoal-700/70 rounded text-charcoal-400 hover:text-charcoal-200 transition-colors"
+                        className="p-1 hover:bg-[#202020] rounded text-[#A0A0A0] hover:text-white transition-colors"
                       >
                         <Edit2 className="w-3 h-3" />
                       </button>
                       <button
                         onClick={(e) => handleExportConversation(c, e)}
                         title="Export Markdown"
-                        className="p-1 hover:bg-charcoal-700/70 rounded text-charcoal-400 hover:text-charcoal-200 transition-colors"
+                        className="p-1 hover:bg-[#202020] rounded text-[#A0A0A0] hover:text-white transition-colors"
                       >
                         <Download className="w-3 h-3" />
                       </button>
@@ -272,7 +298,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                           }
                         }}
                         title="Delete"
-                        className="p-1 hover:bg-charcoal-700/70 rounded text-charcoal-400 hover:text-rose-400 transition-colors"
+                        className="p-1 hover:bg-[#202020] rounded text-[#A0A0A0] hover:text-[#E50914] transition-colors"
                       >
                         <Trash2 className="w-3 h-3" />
                       </button>
@@ -288,26 +314,28 @@ export const Sidebar: React.FC<SidebarProps> = ({
   };
 
   return (
-    <aside className="w-64 h-screen flex flex-col justify-between bg-charcoal-950 border-r border-charcoal-800/80 select-none z-30 transition-all">
+    <aside className="w-64 h-screen flex flex-col justify-between bg-black border-r border-[#2A2A2A] select-none z-30 transition-all">
       {/* Top Section */}
-      <div className="p-3 border-b border-charcoal-800/60">
+      <div className="p-3 border-b border-[#2A2A2A]">
         {/* Brand Header */}
         <div className="flex items-center justify-between mb-3 px-1">
           <div className="flex items-center space-x-2.5">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-primary to-emerald-400 flex items-center justify-center text-white shadow-glow">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#B20710] to-[#E50914] flex items-center justify-center text-white shadow-glow">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
-              <div className="text-sm font-bold tracking-tight text-white flex items-center space-x-1">
+              <div className="text-sm font-bold tracking-tight text-white flex items-center space-x-1.5">
                 <span>gamoraAI</span>
-                <span className="text-[10px] text-primary font-mono px-1.5 py-0.2 bg-primary/10 rounded">Omni</span>
+                <span className="text-[10px] text-[#E50914] font-mono px-1.5 py-0.2 bg-[#E50914]/15 rounded border border-[#E50914]/30 font-semibold">
+                  Omni
+                </span>
               </div>
-              <div className="text-[10px] text-charcoal-400">All AI in One Place</div>
+              <div className="text-[10px] text-[#A0A0A0]">All AI in One Place</div>
             </div>
           </div>
           <button
             onClick={onToggleCollapse}
-            className="p-1.5 rounded-lg text-charcoal-400 hover:text-charcoal-200 hover:bg-charcoal-800/60 transition-colors"
+            className="p-1.5 rounded-lg text-[#A0A0A0] hover:text-white hover:bg-[#181818] transition-colors"
             title="Collapse Sidebar"
           >
             <ChevronLeft className="w-4 h-4" />
@@ -317,13 +345,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {/* New Chat Button */}
         <button
           onClick={onNewChat}
-          className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-charcoal-900 hover:bg-charcoal-850 border border-charcoal-750 text-white text-xs font-semibold transition-all shadow-subtle group hover:border-primary/40"
+          className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#181818] hover:bg-[#202020] border border-[#2A2A2A] text-white text-xs font-semibold transition-all shadow-subtle group hover:border-[#E50914]/50"
         >
           <div className="flex items-center space-x-2">
-            <Plus className="w-4 h-4 text-primary group-hover:rotate-90 transition-transform" />
+            <Plus className="w-4 h-4 text-[#E50914] group-hover:rotate-90 transition-transform" />
             <span>New Chat</span>
           </div>
-          <span className="text-[10px] text-charcoal-400 font-mono bg-charcoal-800 px-1.5 py-0.5 rounded">
+          <span className="text-[10px] text-[#A0A0A0] font-mono bg-black px-1.5 py-0.5 rounded border border-[#2A2A2A]">
             Ctrl+N
           </span>
         </button>
@@ -339,16 +367,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 onClick={() => onSelectView(item.id as ActiveView)}
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors ${
                   isActive
-                    ? 'bg-charcoal-800/90 text-primary border border-charcoal-700/60'
-                    : 'text-charcoal-300 hover:bg-charcoal-900/80 hover:text-charcoal-100'
+                    ? 'bg-[#181818] text-[#E50914] border border-[#2A2A2A] shadow-glow-sm'
+                    : 'text-[#A0A0A0] hover:bg-[#111111] hover:text-white'
                 }`}
               >
                 <div className="flex items-center space-x-2.5">
-                  <Icon className="w-4 h-4 text-charcoal-400 group-hover:text-primary" />
+                  <Icon className={`w-4 h-4 ${isActive ? 'text-[#E50914]' : 'text-[#737373] group-hover:text-[#E50914]'}`} />
                   <span>{item.label}</span>
                 </div>
                 {item.badge && (
-                  <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-primary/20 text-primary font-mono font-semibold">
+                  <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-[#E50914]/20 text-[#E50914] border border-[#E50914]/30 font-mono font-semibold">
                     {item.badge}
                   </span>
                 )}
@@ -362,13 +390,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <div className="flex-1 overflow-y-auto p-3">
         {/* Search Input */}
         <div className="relative mb-3">
-          <Search className="absolute left-2.5 top-2.5 w-3.5 h-3.5 text-charcoal-500" />
+          <Search className="absolute left-2.5 top-2.5 w-3.5 h-3.5 text-[#737373]" />
           <input
             type="text"
             placeholder="Search conversations..."
             value={searchFilter}
             onChange={(e) => setSearchFilter(e.target.value)}
-            className="w-full pl-8 pr-2.5 py-1.5 rounded-lg bg-charcoal-900 border border-charcoal-800 text-[11px] text-charcoal-200 placeholder-charcoal-500 focus:outline-none focus:border-primary"
+            className="w-full pl-8 pr-2.5 py-1.5 rounded-lg bg-[#111111] border border-[#2A2A2A] text-[11px] text-white placeholder-[#737373] focus:outline-none focus:border-[#E50914]"
           />
         </div>
 
@@ -380,36 +408,54 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {renderGroup('Older', olderList)}
 
         {filtered.length === 0 && (
-          <div className="text-center py-8 text-xs text-charcoal-500">
+          <div className="text-center py-8 text-xs text-[#737373]">
             {searchFilter ? 'No matching conversations' : 'No conversations yet'}
           </div>
         )}
       </div>
 
       {/* Footer Profile & Settings */}
-      <div className="p-3 border-t border-charcoal-800/80 bg-charcoal-950">
+      <div className="p-3 border-t border-[#2A2A2A] bg-black">
         <div className="flex items-center justify-between px-1">
-          <div className="flex items-center space-x-2">
-            <div className="w-7 h-7 rounded-lg bg-charcoal-800 border border-charcoal-700 flex items-center justify-center text-xs font-semibold text-charcoal-300">
-              U
+          {currentUser ? (
+            <div
+              onClick={onOpenAuth}
+              className="flex items-center space-x-2 cursor-pointer hover:opacity-85 transition-opacity flex-1 min-w-0 pr-2"
+              title="Manage Account"
+            >
+              <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-[#B20710] to-[#E50914] text-white flex items-center justify-center text-xs font-bold shadow-glow-sm flex-shrink-0">
+                {currentUser.name ? currentUser.name.charAt(0).toUpperCase() : currentUser.email.charAt(0).toUpperCase()}
+              </div>
+              <div className="truncate">
+                <div className="text-xs font-semibold text-white truncate">
+                  {currentUser.name || currentUser.email.split('@')[0]}
+                </div>
+                <div className="text-[10px] text-[#A0A0A0] truncate">{currentUser.email}</div>
+              </div>
             </div>
-            <div className="truncate">
-              <div className="text-xs font-semibold text-charcoal-200 truncate">Workspace User</div>
-              <div className="text-[10px] text-charcoal-400">Personal Pro Tier</div>
-            </div>
-          </div>
+          ) : (
+            <button
+              onClick={onOpenAuth}
+              className="flex items-center space-x-2 text-xs font-medium text-[#A0A0A0] hover:text-white transition-colors"
+            >
+              <div className="w-7 h-7 rounded-lg bg-[#181818] border border-[#2A2A2A] flex items-center justify-center text-xs text-[#E50914]">
+                <UserIcon className="w-3.5 h-3.5" />
+              </div>
+              <span>Sign In / Register</span>
+            </button>
+          )}
 
-          <div className="flex items-center space-x-1">
+          <div className="flex items-center space-x-1 flex-shrink-0">
             <button
               onClick={onToggleTheme}
-              className="p-1.5 rounded-lg text-charcoal-400 hover:text-charcoal-200 hover:bg-charcoal-900 transition-colors"
+              className="p-1.5 rounded-lg text-[#A0A0A0] hover:text-white hover:bg-[#181818] transition-colors"
               title="Toggle Light / Dark Mode"
             >
               {isDarkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
             </button>
             <button
               onClick={onOpenSettings}
-              className="p-1.5 rounded-lg text-charcoal-400 hover:text-charcoal-200 hover:bg-charcoal-900 transition-colors"
+              className="p-1.5 rounded-lg text-[#A0A0A0] hover:text-white hover:bg-[#181818] transition-colors"
               title="Settings & API Keys"
             >
               <Settings className="w-3.5 h-3.5" />
@@ -420,3 +466,5 @@ export const Sidebar: React.FC<SidebarProps> = ({
     </aside>
   );
 };
+
+export default Sidebar;

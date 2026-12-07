@@ -1,14 +1,133 @@
-import { AIModelInfo, Conversation, PromptTemplate, ProviderStatus, AnalyticsData, RouteRecommendation } from '../types';
+import { AIModelInfo, Conversation, PromptTemplate, ProviderStatus, AnalyticsData, RouteRecommendation, User } from '../types';
 
 const API_BASE = '/api';
 
+const TOKEN_KEY = 'omni_auth_token';
+const USER_KEY = 'omni_user_data';
+
+function getAuthHeaders(headers: Record<string, string> = {}): Record<string, string> {
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (token) {
+    return {
+      ...headers,
+      Authorization: `Bearer ${token}`,
+    };
+  }
+  return headers;
+}
+
 export const api = {
+  // Auth & Session
+  getStoredToken(): string | null {
+    return localStorage.getItem(TOKEN_KEY);
+  },
+
+  getStoredUser(): User | null {
+    const raw = localStorage.getItem(USER_KEY);
+    if (!raw) return null;
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return null;
+    }
+  },
+
+  setAuthSession(token: string | null, user: User | null) {
+    if (token) {
+      localStorage.setItem(TOKEN_KEY, token);
+    } else {
+      localStorage.removeItem(TOKEN_KEY);
+    }
+    if (user) {
+      localStorage.setItem(USER_KEY, JSON.stringify(user));
+    } else {
+      localStorage.removeItem(USER_KEY);
+    }
+  },
+
+  async signUp(data: { email: string; password: string; name?: string }): Promise<{ user: User; token: string; message: string }> {
+    const res = await fetch(`${API_BASE}/auth/signup`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error || 'Failed to create account');
+    this.setAuthSession(json.token, json.user);
+    return json;
+  },
+
+  async signIn(data: { email: string; password: string }): Promise<{ user: User; token: string; message: string }> {
+    const res = await fetch(`${API_BASE}/auth/signin`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error || 'Failed to sign in');
+    this.setAuthSession(json.token, json.user);
+    return json;
+  },
+
+  async getMe(): Promise<User> {
+    const token = this.getStoredToken();
+    if (!token) throw new Error('No auth token stored');
+    const res = await fetch(`${API_BASE}/auth/me`, {
+      headers: getAuthHeaders(),
+    });
+    const json = await res.json();
+    if (!res.ok) {
+      this.setAuthSession(null, null);
+      throw new Error(json.error || 'Session expired');
+    }
+    this.setAuthSession(token, json.user);
+    return json.user;
+  },
+
+  async signOut(): Promise<void> {
+    try {
+      await fetch(`${API_BASE}/auth/signout`, {
+        method: 'POST',
+        headers: getAuthHeaders(),
+      });
+    } catch {
+      // Ignore network errors on signout
+    } finally {
+      this.setAuthSession(null, null);
+    }
+  },
+
+  async forgotPassword(email: string): Promise<{ success: boolean; message: string; resetToken?: string }> {
+    const res = await fetch(`${API_BASE}/auth/forgot-password`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email }),
+    });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error || 'Failed to request password reset');
+    return json;
+  },
+
+  async resetPassword(token: string, newPassword: string): Promise<{ success: boolean; message: string }> {
+    const res = await fetch(`${API_BASE}/auth/reset-password`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token, newPassword }),
+    });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error || 'Failed to reset password');
+    return json;
+  },
+
   // Models
   async getModels(): Promise<AIModelInfo[]> {
-    const res = await fetch(`${API_BASE}/providers/models`);
+    const res = await fetch(`${API_BASE}/providers/models`, {
+      headers: getAuthHeaders(),
+    });
     if (!res.ok) throw new Error('Failed to fetch models');
     return res.json();
   },
+
 
   // Providers & Keys
   async getProviderStatus(): Promise<ProviderStatus> {
@@ -122,6 +241,38 @@ export const api = {
     });
     if (!res.ok) throw new Error('Failed to compare models');
     return res.json();
+  },
+
+  // Image Generation
+  async generateImage(params: {
+    prompt: string;
+    model?: string;
+    width?: number;
+    height?: number;
+    seed?: number;
+    enhance?: boolean;
+    conversationId?: string;
+    userMessageId?: string;
+  }): Promise<{
+    success: boolean;
+    imageUrl: string;
+    filename: string;
+    prompt: string;
+    model: string;
+    width: number;
+    height: number;
+    latencyMs: number;
+    content: string;
+    metrics: any;
+  }> {
+    const res = await fetch(`${API_BASE}/chat/generate-image`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(params),
+    });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error || 'Failed to generate image');
+    return json;
   },
 
   // Analytics

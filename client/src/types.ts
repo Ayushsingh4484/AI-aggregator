@@ -1,6 +1,19 @@
-export type AIProvider = 'openai' | 'anthropic' | 'google' | 'groq' | 'deepseek';
+export type AIProvider = 'openai' | 'anthropic' | 'google' | 'groq' | 'deepseek' | 'pollinations';
 
-export type ModelCategory = 'coding' | 'reasoning' | 'writing' | 'research' | 'fast' | 'general';
+export type ModelCategory = 'coding' | 'reasoning' | 'writing' | 'research' | 'fast' | 'general' | 'image';
+
+export const POLLINATIONS_MODEL_ID = 'pollinations-flux';
+
+export function isImageGenerationIntent(message: string): boolean {
+  const trimmed = message.trim();
+  if (/^\/(?:image|img|imagine|generate-image)(?:\s|$)/i.test(trimmed)) {
+    return true;
+  }
+  const codeOrExplainPattern = /\b(code|script|function|component|react|html|css|python|javascript|typescript|api|tutorial|explain|how to|how does)\b/i;
+  if (codeOrExplainPattern.test(trimmed)) return false;
+
+  return /^(?:please\s+|can you\s+|could you\s+|hey\s+|hi\s+)?(?:generate|create|make|draw|paint|render|design|produce|sketch)\s+(?:me\s+)?(?:an?\s+)?(?:ai\s+)?(?:image|picture|photo|photograph|illustration|artwork|painting|drawing|portrait|wallpaper|logo|icon|poster|banner)(?:\s+(?:of|for|with|showing|depicting|about|in)\s+|\s*[:\-]\s*|\s+).+$/i.test(trimmed);
+}
 
 export interface AIModelInfo {
   id: string;
@@ -109,7 +122,14 @@ export interface AnalyticsData {
   }>;
 }
 
-export type ActiveView = 'chat' | 'compare' | 'router' | 'workspaces' | 'prompts' | 'analytics' | 'settings';
+export interface User {
+  id: string;
+  email: string;
+  name: string;
+  createdAt: number;
+}
+
+export type ActiveView = 'chat' | 'compare' | 'router' | 'workspaces' | 'prompts' | 'analytics' | 'settings' | 'auth';
 
 export const DEFAULT_MODELS: AIModelInfo[] = [
   {
@@ -262,6 +282,23 @@ export const DEFAULT_MODELS: AIModelInfo[] = [
     description: 'Rapid responses with near-Sonnet intelligence on coding and formatting tasks.',
     badge: 'Fast & Clever',
     supportsVision: true,
+    supportsStreaming: true,
+    supportsThinking: false
+  },
+  {
+    id: 'pollinations-flux',
+    name: 'Pollinations Flux (Image Gen)',
+    provider: 'pollinations',
+    contextWindow: 4000,
+    maxOutputTokens: 1024,
+    inputCostPer1M: 0,
+    outputCostPer1M: 0,
+    speedScore: 8.5,
+    intelligenceScore: 9.2,
+    categories: ['image', 'fast'],
+    description: 'Pollinations.ai FLUX image generation engine. Creates high-resolution images from text prompts.',
+    badge: 'Image Generation',
+    supportsVision: false,
     supportsStreaming: true,
     supportsThinking: false
   }

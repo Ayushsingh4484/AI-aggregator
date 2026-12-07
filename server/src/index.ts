@@ -7,7 +7,9 @@ import { historyRouter } from './routes/historyRoutes.js';
 import { promptRouter } from './routes/promptRoutes.js';
 import { providerRouter } from './routes/providerRoutes.js';
 import { analyticsRouter } from './routes/analyticsRoutes.js';
+import { authRouter } from './routes/authRoutes.js';
 import { db } from './db/index.js';
+import { IMAGES_DIR } from './services/imageGenerator.js';
 
 // Load environment variables
 dotenv.config();
@@ -35,7 +37,11 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+// Serve generated images
+app.use('/api/images', express.static(IMAGES_DIR));
+
 // Mount Routes
+app.use('/api/auth', authRouter);
 app.use('/api/chat', chatRouter);
 app.use('/api/conversations', historyRouter);
 app.use('/api/prompts', promptRouter);

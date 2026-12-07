@@ -1,6 +1,6 @@
-export type AIProvider = 'openai' | 'anthropic' | 'google' | 'groq' | 'deepseek';
+export type AIProvider = 'openai' | 'anthropic' | 'google' | 'groq' | 'deepseek' | 'pollinations';
 
-export type ModelCategory = 'coding' | 'reasoning' | 'writing' | 'research' | 'fast' | 'general';
+export type ModelCategory = 'coding' | 'reasoning' | 'writing' | 'research' | 'fast' | 'general' | 'image';
 
 export interface AIModelInfo {
   id: string;
@@ -99,3 +99,31 @@ export interface PromptTemplate {
   modelRecommendation?: string;
   tags: string[];
 }
+
+export interface User {
+  id: string;
+  email: string;
+  name: string;
+  createdAt: number;
+  updatedAt: number;
+}
+
+export interface UserWithSecrets extends User {
+  passwordHash: string;
+  salt: string;
+}
+
+export interface Session {
+  token: string;
+  userId: string;
+  createdAt: number;
+  expiresAt: number;
+}
+
+export interface PasswordReset {
+  token: string;
+  userId: string;
+  expiresAt: number;
+  used: boolean;
+}
+

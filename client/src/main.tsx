@@ -31,8 +31,8 @@ class ErrorBoundary extends Component<Props, State> {
       return (
         <div style={{
           minHeight: '100vh',
-          backgroundColor: '#090d16',
-          color: '#f8fafc',
+          backgroundColor: '#000000',
+          color: '#ffffff',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -42,25 +42,26 @@ class ErrorBoundary extends Component<Props, State> {
         }}>
           <div style={{
             maxWidth: '560px',
-            background: '#131b2e',
-            border: '1px solid #1e293b',
+            background: '#181818',
+            border: '1px solid #2A2A2A',
             borderRadius: '16px',
             padding: '28px',
-            boxShadow: '0 10px 30px rgba(0,0,0,0.5)'
+            boxShadow: '0 10px 30px rgba(0,0,0,0.8)'
           }}>
-            <h2 style={{ fontSize: '18px', fontWeight: 'bold', color: '#f43f5e', marginBottom: '8px' }}>
+            <h2 style={{ fontSize: '18px', fontWeight: 'bold', color: '#E50914', marginBottom: '8px' }}>
               Application Render Notice
             </h2>
-            <p style={{ fontSize: '13px', color: '#94a3b8', marginBottom: '16px', lineHeight: '1.5' }}>
+            <p style={{ fontSize: '13px', color: '#A0A0A0', marginBottom: '16px', lineHeight: '1.5' }}>
               An interface element encountered an issue during render:
             </p>
             <pre style={{
-              background: '#090d16',
+              background: '#0D0D0D',
+              border: '1px solid #2A2A2A',
               padding: '12px',
               borderRadius: '8px',
               fontSize: '12px',
               fontFamily: 'monospace',
-              color: '#fca5a5',
+              color: '#ff8a8a',
               overflowX: 'auto',
               marginBottom: '20px'
             }}>
@@ -72,14 +73,15 @@ class ErrorBoundary extends Component<Props, State> {
                 window.location.reload();
               }}
               style={{
-                background: '#10a37f',
+                background: '#E50914',
                 color: '#fff',
                 border: 'none',
                 borderRadius: '10px',
                 padding: '10px 20px',
                 fontSize: '13px',
                 fontWeight: 600,
-                cursor: 'pointer'
+                cursor: 'pointer',
+                boxShadow: '0 0 15px rgba(229, 9, 20, 0.4)'
               }}
             >
               Reset & Reload Application

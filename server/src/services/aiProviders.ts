@@ -96,6 +96,19 @@ export class AIProviderService {
         return { success: true, message: 'Connected successfully to DeepSeek API.' };
       }
 
+      if (provider === 'pollinations') {
+        const res = await fetch('https://gen.pollinations.ai/image/models', {
+          headers: { Authorization: `Bearer ${apiKey}` }
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          return { success: false, message: err.error?.message || `Pollinations API returned HTTP ${res.status}` };
+        }
+        const data = await res.json().catch(() => []);
+        const modelCount = Array.isArray(data) ? data.length : undefined;
+        return { success: true, message: 'Connected successfully to Pollinations.ai Image API.', modelCount };
+      }
+
       return { success: false, message: 'Unsupported provider.' };
     } catch (e: any) {
       return { success: false, message: e.message || 'Connection test failed.' };

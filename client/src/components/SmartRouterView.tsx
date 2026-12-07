@@ -63,25 +63,25 @@ export const SmartRouterView: React.FC<SmartRouterViewProps> = ({ models, onExec
   };
 
   return (
-    <div className="flex-1 flex flex-col h-full bg-charcoal-900/60 overflow-y-auto p-4 md:p-8">
+    <div className="flex-1 flex flex-col h-full bg-black text-white overflow-y-auto p-4 md:p-8">
       <div className="max-w-4xl mx-auto w-full">
         {/* Header */}
         <div className="mb-6">
-          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold border border-primary/20 mb-3">
+          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-[#E50914]/10 text-[#E50914] text-xs font-semibold border border-[#E50914]/30 mb-3 shadow-glow-sm">
             <Compass className="w-3.5 h-3.5" />
             <span>AI Intent Matchmaker</span>
           </div>
           <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
             Smart Model Router
           </h2>
-          <p className="text-xs md:text-sm text-charcoal-400 mt-1 max-w-2xl leading-relaxed">
+          <p className="text-xs md:text-sm text-[#A0A0A0] mt-1 max-w-2xl leading-relaxed">
             Our routing engine inspects prompt syntax, complexity, token context, and reasoning demands to connect you with the optimal AI model—maximizing quality while minimizing cost and latency.
           </p>
         </div>
 
         {/* Input Card */}
-        <div className="rounded-2xl bg-charcoal-950 border border-charcoal-800 p-4 md:p-5 shadow-elevated mb-6">
-          <label className="block text-xs font-semibold text-charcoal-300 mb-2">
+        <div className="rounded-2xl bg-[#181818] border border-[#2A2A2A] p-4 md:p-5 shadow-elevated mb-6">
+          <label className="block text-xs font-semibold text-[#E5E5E5] mb-2">
             Enter prompt or task description to evaluate:
           </label>
           <textarea
@@ -89,14 +89,14 @@ export const SmartRouterView: React.FC<SmartRouterViewProps> = ({ models, onExec
             onChange={(e) => setTestPrompt(e.target.value)}
             placeholder="Paste your prompt, code snippet, or project goal here to see which model handles it best..."
             rows={4}
-            className="w-full bg-charcoal-900 rounded-xl border border-charcoal-750 p-3 text-xs md:text-sm text-charcoal-100 placeholder-charcoal-500 focus:outline-none focus:border-primary resize-none leading-relaxed mb-3"
+            className="w-full bg-black rounded-xl border border-[#2A2A2A] p-3 text-xs md:text-sm text-white placeholder-[#737373] focus:outline-none focus:border-primary resize-none leading-relaxed mb-3"
           />
 
           {/* Preferences and Samples */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-charcoal-800/80">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-[#2A2A2A]">
             {/* Preference Pills */}
             <div className="flex items-center space-x-1.5">
-              <span className="text-[11px] font-medium text-charcoal-400 mr-1">Priority:</span>
+              <span className="text-[11px] font-medium text-[#A0A0A0] mr-1">Priority:</span>
               {[
                 { id: 'auto', label: 'Balanced' },
                 { id: 'quality', label: 'Max Quality' },
@@ -106,10 +106,10 @@ export const SmartRouterView: React.FC<SmartRouterViewProps> = ({ models, onExec
                 <button
                   key={p.id}
                   onClick={() => setPreference(p.id as any)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors ${
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all ${
                     preference === p.id
-                      ? 'bg-primary text-white'
-                      : 'bg-charcoal-900 text-charcoal-400 hover:text-charcoal-200'
+                      ? 'bg-primary text-white shadow-glow-sm font-semibold'
+                      : 'bg-[#111111] text-[#A0A0A0] hover:text-white hover:bg-[#202020]'
                   }`}
                 >
                   {p.label}
@@ -121,10 +121,10 @@ export const SmartRouterView: React.FC<SmartRouterViewProps> = ({ models, onExec
             <button
               onClick={handleAnalyze}
               disabled={!testPrompt.trim() || isAnalyzing}
-              className={`flex items-center justify-center space-x-2 px-5 py-2 rounded-xl text-xs font-semibold transition-all ${
+              className={`flex items-center justify-center space-x-2 px-5 py-2 rounded-xl text-xs font-bold transition-all shadow-glow ${
                 testPrompt.trim() && !isAnalyzing
-                  ? 'bg-primary hover:bg-primary-dark text-white shadow-glow cursor-pointer'
-                  : 'bg-charcoal-800 text-charcoal-500 cursor-not-allowed'
+                  ? 'bg-primary hover:bg-primary-hover active:bg-primary-dark text-white cursor-pointer hover:scale-105'
+                  : 'bg-[#2A2A2A] text-[#737373] cursor-not-allowed'
               }`}
             >
               {isAnalyzing ? (
@@ -142,8 +142,8 @@ export const SmartRouterView: React.FC<SmartRouterViewProps> = ({ models, onExec
           </div>
 
           {/* Sample Prompts */}
-          <div className="mt-4 pt-3 border-t border-charcoal-800/60 flex flex-wrap items-center gap-1.5">
-            <span className="text-[10px] text-charcoal-500 font-semibold uppercase mr-1">
+          <div className="mt-4 pt-3 border-t border-[#2A2A2A] flex flex-wrap items-center gap-1.5">
+            <span className="text-[10px] text-[#737373] font-semibold uppercase mr-1">
               Try Sample:
             </span>
             {samplePrompts.map((s, idx) => (
@@ -153,7 +153,7 @@ export const SmartRouterView: React.FC<SmartRouterViewProps> = ({ models, onExec
                   setTestPrompt(s.text);
                   setPreference(s.pref);
                 }}
-                className="text-[11px] px-2.5 py-1 rounded-md bg-charcoal-900 hover:bg-charcoal-800 text-charcoal-400 hover:text-charcoal-200 transition-colors border border-charcoal-800"
+                className="text-[11px] px-2.5 py-1 rounded-md bg-[#111111] hover:bg-[#202020] text-[#A0A0A0] hover:text-white transition-colors border border-[#2A2A2A]"
               >
                 {s.label}
               </button>
@@ -165,16 +165,16 @@ export const SmartRouterView: React.FC<SmartRouterViewProps> = ({ models, onExec
         {recommendation && (
           <div className="space-y-4 animate-slide-up">
             {/* Top Recommended Card */}
-            <div className="rounded-2xl border border-primary/50 bg-charcoal-950/90 p-5 shadow-elevated relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-48 h-48 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+            <div className="rounded-2xl border border-[#E50914]/60 bg-[#181818] p-5 shadow-elevated relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-48 h-48 bg-[#E50914]/10 rounded-full blur-3xl pointer-events-none" />
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                 <div>
                   <div className="flex items-center space-x-2 mb-1">
-                    <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-primary/20 text-primary">
+                    <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#E50914]/20 text-[#FF4D58]">
                       Top Recommendation
                     </span>
-                    <span className="text-xs font-mono text-emerald-400 font-semibold">
+                    <span className="text-xs font-mono text-[#FF4D58] font-semibold">
                       {Math.round(recommendation.confidence * 100)}% Confidence Match
                     </span>
                   </div>
@@ -185,7 +185,7 @@ export const SmartRouterView: React.FC<SmartRouterViewProps> = ({ models, onExec
 
                 <button
                   onClick={() => onExecutePrompt(testPrompt, recommendation.recommendedModelId)}
-                  className="flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-semibold shadow-glow transition-all"
+                  className="flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-primary hover:bg-primary-hover active:bg-primary-dark text-white text-xs font-bold shadow-glow transition-all hover:scale-105"
                 >
                   <span>Chat with {recommendation.modelName}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -193,23 +193,23 @@ export const SmartRouterView: React.FC<SmartRouterViewProps> = ({ models, onExec
               </div>
 
               {/* Rationale */}
-              <div className="p-3.5 rounded-xl bg-charcoal-900/80 border border-charcoal-800/80 text-xs text-charcoal-300 leading-relaxed mb-4">
+              <div className="p-3.5 rounded-xl bg-[#111111] border border-[#2A2A2A] text-xs text-[#E5E5E5] leading-relaxed mb-4">
                 <span className="font-semibold text-white">Why this model? </span>
                 {recommendation.reasoning}
               </div>
 
               {/* Metric stats */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs font-mono text-charcoal-300">
-                <div className="p-2.5 rounded-lg bg-charcoal-900/60 border border-charcoal-800/60">
-                  <div className="text-[10px] text-charcoal-500 uppercase">Category</div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs font-mono text-[#CCCCCC]">
+                <div className="p-2.5 rounded-lg bg-[#111111] border border-[#2A2A2A]">
+                  <div className="text-[10px] text-[#737373] uppercase">Category</div>
                   <div className="font-semibold text-white capitalize">{recommendation.category}</div>
                 </div>
-                <div className="p-2.5 rounded-lg bg-charcoal-900/60 border border-charcoal-800/60">
-                  <div className="text-[10px] text-charcoal-500 uppercase">Est. Prompt Tokens</div>
+                <div className="p-2.5 rounded-lg bg-[#111111] border border-[#2A2A2A]">
+                  <div className="text-[10px] text-[#737373] uppercase">Est. Prompt Tokens</div>
                   <div className="font-semibold text-white">{recommendation.estimatedTokens} tokens</div>
                 </div>
-                <div className="p-2.5 rounded-lg bg-charcoal-900/60 border border-charcoal-800/60 col-span-2 sm:col-span-1">
-                  <div className="text-[10px] text-charcoal-500 uppercase">Provider</div>
+                <div className="p-2.5 rounded-lg bg-[#111111] border border-[#2A2A2A] col-span-2 sm:col-span-1">
+                  <div className="text-[10px] text-[#737373] uppercase">Provider</div>
                   <div className="font-semibold text-white uppercase">{recommendation.provider}</div>
                 </div>
               </div>
@@ -218,26 +218,26 @@ export const SmartRouterView: React.FC<SmartRouterViewProps> = ({ models, onExec
             {/* Alternatives */}
             {recommendation.alternatives?.length > 0 && (
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-charcoal-400 mb-2 px-1">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#A0A0A0] mb-2 px-1">
                   Viable Alternative Models:
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {recommendation.alternatives.map((alt, i) => (
                     <div
                       key={i}
-                      className="p-3.5 rounded-xl bg-charcoal-950 border border-charcoal-800/80 hover:border-charcoal-700 transition-all flex flex-col justify-between"
+                      className="p-3.5 rounded-xl bg-[#181818] border border-[#2A2A2A] hover:border-[#E50914]/40 transition-all flex flex-col justify-between"
                     >
                       <div>
                         <div className="font-semibold text-xs text-white mb-1">
                           {alt.modelName}
                         </div>
-                        <p className="text-[11px] text-charcoal-400 leading-relaxed mb-3">
+                        <p className="text-[11px] text-[#A0A0A0] leading-relaxed mb-3">
                           {alt.reason}
                         </p>
                       </div>
                       <button
                         onClick={() => onExecutePrompt(testPrompt, alt.modelId)}
-                        className="text-[11px] font-semibold text-primary hover:underline flex items-center space-x-1"
+                        className="text-[11px] font-semibold text-[#E50914] hover:text-[#FF4D58] hover:underline flex items-center space-x-1"
                       >
                         <span>Select this model</span>
                         <ArrowRight className="w-3 h-3" />

@@ -14,7 +14,9 @@ import {
   Coins, 
   ArrowRightLeft, 
   Layers,
-  FileText
+  FileText,
+  Download,
+  ExternalLink
 } from 'lucide-react';
 import { ChatMessage, AIModelInfo } from '../types';
 import { CodeBlock } from './CodeBlock';
@@ -53,32 +55,41 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
     google: 'text-blue-400 bg-blue-400/10 border-blue-400/20',
     groq: 'text-orange-400 bg-orange-400/10 border-orange-400/20',
     deepseek: 'text-cyan-400 bg-cyan-400/10 border-cyan-400/20',
+    pollinations: 'text-pink-400 bg-pink-400/10 border-pink-400/20',
   };
+
+  const isPollinations = message.modelId?.startsWith('pollinations-');
+  const displayModelName = modelInfo?.name
+    || (isPollinations
+      ? `Pollinations.ai (${message.modelId!.replace('pollinations-', '').toUpperCase()})`
+      : message.modelId || 'Assistant');
 
   return (
     <div
       className={`py-6 px-4 md:px-8 transition-colors ${
         isUser
-          ? 'bg-transparent'
-          : 'bg-charcoal-900/40 border-y border-charcoal-800/40'
+          ? 'bg-black'
+          : 'bg-[#111111]/90 border-y border-[#2A2A2A]'
       }`}
     >
       <div className="max-w-4xl mx-auto flex gap-4 md:gap-5">
         {/* Avatar */}
         <div className="flex-shrink-0 pt-0.5">
           {isUser ? (
-            <div className="w-8 h-8 rounded-lg bg-charcoal-700/80 border border-charcoal-600/50 flex items-center justify-center text-charcoal-200 shadow-sm">
+            <div className="w-8 h-8 rounded-lg bg-[#181818] border border-[#2A2A2A] flex items-center justify-center text-white shadow-sm">
               <User className="w-4 h-4" />
             </div>
           ) : (
             <div
               className={`w-8 h-8 rounded-lg flex items-center justify-center border shadow-sm ${
                 modelInfo
-                  ? providerColors[modelInfo.provider] || 'text-primary bg-primary/10 border-primary/20'
-                  : 'text-primary bg-primary/10 border-primary/20'
+                  ? providerColors[modelInfo.provider] || 'text-[#E50914] bg-[#E50914]/10 border-[#E50914]/30'
+                  : isPollinations
+                    ? providerColors.pollinations
+                    : 'text-[#E50914] bg-[#E50914]/10 border-[#E50914]/30'
               }`}
             >
-              <Bot className="w-4 h-4" />
+              <Bot className="w-4 h-4 text-[#E50914]" />
             </div>
           )}
         </div>
@@ -89,11 +100,11 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
           {!isUser && (
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
               <div className="flex items-center space-x-2">
-                <span className="font-semibold text-sm text-charcoal-100">
-                  {modelInfo?.name || message.modelId || 'Assistant'}
+                <span className="font-semibold text-sm text-white">
+                  {displayModelName}
                 </span>
                 {modelInfo?.badge && (
-                  <span className="text-[10px] px-2 py-0.5 rounded-full font-medium bg-charcoal-800 text-charcoal-300 border border-charcoal-700/60">
+                  <span className="text-[10px] px-2 py-0.5 rounded-full font-medium bg-[#181818] text-[#A0A0A0] border border-[#2A2A2A]">
                     {modelInfo.badge}
                   </span>
                 )}
@@ -106,21 +117,21 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
 
               {/* Performance Metrics Pills */}
               {message.metrics && (
-                <div className="flex items-center space-x-2 text-[11px] text-charcoal-400 font-mono">
+                <div className="flex items-center space-x-2 text-[11px] text-[#A0A0A0] font-mono">
                   {message.metrics.latencyMs !== undefined && (
                     <div className="flex items-center space-x-1" title="Generation Latency">
-                      <Clock className="w-3 h-3 text-charcoal-500" />
+                      <Clock className="w-3 h-3 text-[#737373]" />
                       <span>{message.metrics.latencyMs}ms</span>
                     </div>
                   )}
                   {message.metrics.outputTokens !== undefined && (
                     <div className="flex items-center space-x-1" title="Tokens generated">
-                      <Zap className="w-3 h-3 text-charcoal-500" />
+                      <Zap className="w-3 h-3 text-[#737373]" />
                       <span>{message.metrics.outputTokens} tok</span>
                     </div>
                   )}
                   {message.metrics.estimatedCost !== undefined && (
-                    <div className="flex items-center space-x-1 text-emerald-400/90" title="Estimated cost in USD">
+                    <div className="flex items-center space-x-1 text-[#E50914]" title="Estimated cost in USD">
                       <Coins className="w-3 h-3" />
                       <span>${message.metrics.estimatedCost.toFixed(5)}</span>
                     </div>
@@ -136,11 +147,11 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
               {message.attachments.map((att, i) => (
                 <div
                   key={i}
-                  className="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-charcoal-800/80 border border-charcoal-700/60 text-xs text-charcoal-200"
+                  className="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-[#181818] border border-[#2A2A2A] text-xs text-[#E5E5E5]"
                 >
-                  <FileText className="w-3.5 h-3.5 text-primary" />
+                  <FileText className="w-3.5 h-3.5 text-[#E50914]" />
                   <span className="truncate max-w-[180px]">{att.name}</span>
-                  <span className="text-[10px] text-charcoal-400">
+                  <span className="text-[10px] text-[#A0A0A0]">
                     ({Math.round(att.size / 1024)} KB)
                   </span>
                 </div>
@@ -150,19 +161,19 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
 
           {/* Collapsible Chain of Thought / Reasoning (e.g. DeepSeek R1) */}
           {message.thinking && (
-            <div className="mb-4 rounded-xl border border-charcoal-800 bg-charcoal-950/60 overflow-hidden">
+            <div className="mb-4 rounded-xl border border-[#2A2A2A] bg-[#181818] overflow-hidden">
               <button
                 onClick={() => setShowThinking(!showThinking)}
-                className="w-full flex items-center justify-between px-3.5 py-2 text-xs font-medium text-charcoal-400 hover:text-charcoal-200 hover:bg-charcoal-900/50 transition-colors"
+                className="w-full flex items-center justify-between px-3.5 py-2 text-xs font-medium text-[#A0A0A0] hover:text-white hover:bg-[#202020] transition-colors"
               >
                 <div className="flex items-center space-x-2">
-                  <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+                  <Sparkles className="w-3.5 h-3.5 text-[#E50914]" />
                   <span>Chain of Thought & Reasoning</span>
                 </div>
                 {showThinking ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
               </button>
               {showThinking && (
-                <div className="p-3.5 border-t border-charcoal-800/60 text-xs font-mono text-charcoal-300 leading-relaxed whitespace-pre-wrap bg-charcoal-950/80">
+                <div className="p-3.5 border-t border-[#2A2A2A] text-xs font-mono text-[#CCCCCC] leading-relaxed whitespace-pre-wrap bg-black">
                   {message.thinking}
                 </div>
               )}
@@ -170,7 +181,7 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
           )}
 
           {/* Content Body */}
-          <div className="prose-custom text-charcoal-100">
+          <div className="prose-custom text-white">
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
               components={{
@@ -185,6 +196,45 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
                     </code>
                   );
                 },
+                img({ src, alt }: any) {
+                  if (!src) return null;
+                  return (
+                    <div className="my-3 rounded-2xl overflow-hidden border border-[#2A2A2A] bg-[#141414] max-w-lg shadow-elevated">
+                      <img
+                        src={src}
+                        alt={alt || 'Generated image'}
+                        className="w-full h-auto block object-cover"
+                        loading="lazy"
+                      />
+                      <div className="flex items-center justify-between px-3 py-2 border-t border-[#2A2A2A] bg-[#181818] text-xs text-[#A0A0A0]">
+                        <span className="truncate mr-3" title={alt}>
+                          {alt || 'Generated Image'}
+                        </span>
+                        <div className="flex items-center space-x-2 flex-shrink-0">
+                          <a
+                            href={src}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="flex items-center space-x-1 px-2 py-1 rounded-md hover:bg-[#242424] text-[#CCCCCC] hover:text-white transition-colors"
+                            title="Open image in new tab"
+                          >
+                            <ExternalLink className="w-3 h-3" />
+                            <span>Open</span>
+                          </a>
+                          <a
+                            href={src}
+                            download={`gamora-image-${Date.now()}.jpg`}
+                            className="flex items-center space-x-1 px-2 py-1 rounded-md bg-primary/20 hover:bg-primary/30 text-white border border-primary/40 transition-colors"
+                            title="Download image"
+                          >
+                            <Download className="w-3 h-3" />
+                            <span>Download</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                },
               }}
             >
               {message.content}
@@ -193,13 +243,13 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
 
           {/* Assistant Action Toolbar */}
           {!isUser && (
-            <div className="mt-4 pt-3 flex flex-wrap items-center gap-2 border-t border-charcoal-800/40 text-xs text-charcoal-400">
+            <div className="mt-4 pt-3 flex flex-wrap items-center gap-2 border-t border-[#2A2A2A] text-xs text-[#A0A0A0]">
               <button
                 onClick={handleCopyMessage}
-                className="flex items-center space-x-1.5 px-2.5 py-1 rounded-md hover:bg-charcoal-800 text-charcoal-300 hover:text-white transition-colors"
+                className="flex items-center space-x-1.5 px-2.5 py-1 rounded-md hover:bg-[#181818] text-[#A0A0A0] hover:text-white transition-colors"
                 title="Copy entire response"
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-primary" /> : <Copy className="w-3.5 h-3.5" />}
+                {copied ? <Check className="w-3.5 h-3.5 text-[#E50914]" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copied ? 'Copied' : 'Copy'}</span>
               </button>
 
@@ -208,16 +258,16 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
                 <div className="relative">
                   <button
                     onClick={() => setShowModelForkMenu(!showModelForkMenu)}
-                    className="flex items-center space-x-1.5 px-2.5 py-1 rounded-md hover:bg-charcoal-800 text-charcoal-300 hover:text-white transition-colors"
+                    className="flex items-center space-x-1.5 px-2.5 py-1 rounded-md hover:bg-[#181818] text-[#A0A0A0] hover:text-white transition-colors"
                     title="Run the same prompt with a different AI model"
                   >
-                    <ArrowRightLeft className="w-3.5 h-3.5 text-accent" />
+                    <ArrowRightLeft className="w-3.5 h-3.5 text-[#E50914]" />
                     <span>Try with another AI...</span>
                   </button>
 
                   {showModelForkMenu && (
-                    <div className="absolute left-0 top-full mt-1 w-56 rounded-xl bg-charcoal-900 border border-charcoal-700/80 shadow-elevated p-1.5 z-20">
-                      <div className="px-2 py-1 text-[10px] font-semibold uppercase text-charcoal-400 tracking-wider">
+                    <div className="absolute left-0 top-full mt-1 w-56 rounded-xl bg-[#181818] border border-[#2A2A2A] shadow-elevated p-1.5 z-20">
+                      <div className="px-2 py-1 text-[10px] font-semibold uppercase text-[#A0A0A0] tracking-wider">
                         Re-run prompt with:
                       </div>
                       {models
@@ -230,10 +280,10 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
                               setShowModelForkMenu(false);
                               onForkWithModel(m.id, previousUserPrompt);
                             }}
-                            className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-charcoal-800 text-xs text-charcoal-200 flex items-center justify-between"
+                            className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-[#202020] text-xs text-white flex items-center justify-between"
                           >
                             <span>{m.name}</span>
-                            <span className="text-[10px] text-charcoal-500 font-mono">{m.provider}</span>
+                            <span className="text-[10px] text-[#A0A0A0] font-mono">{m.provider}</span>
                           </button>
                         ))}
                     </div>
@@ -245,10 +295,10 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
               {previousUserPrompt && onSendToCompare && (
                 <button
                   onClick={() => onSendToCompare(previousUserPrompt)}
-                  className="flex items-center space-x-1.5 px-2.5 py-1 rounded-md hover:bg-charcoal-800 text-charcoal-300 hover:text-white transition-colors"
+                  className="flex items-center space-x-1.5 px-2.5 py-1 rounded-md hover:bg-[#181818] text-[#A0A0A0] hover:text-white transition-colors"
                   title="Send this prompt to side-by-side comparison"
                 >
-                  <Layers className="w-3.5 h-3.5 text-purple-400" />
+                  <Layers className="w-3.5 h-3.5 text-[#E50914]" />
                   <span>Send to Compare Arena</span>
                 </button>
               )}

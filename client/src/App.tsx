@@ -8,6 +8,9 @@ import {
   ActiveView,
   RouteRecommendation,
   DEFAULT_MODELS,
+  User,
+  POLLINATIONS_MODEL_ID,
+  isImageGenerationIntent,
 } from './types';
 import { api } from './services/api';
 import { Sidebar } from './components/Sidebar';
@@ -19,8 +22,10 @@ import { WorkspacesView } from './components/WorkspacesView';
 import { PromptLibraryView } from './components/PromptLibraryModal';
 import { UsageDashboard } from './components/UsageDashboard';
 import { SettingsModal } from './components/SettingsModal';
+import { AuthView } from './components/AuthView';
 
 export function App() {
+  const [currentUser, setCurrentUser] = useState<User | null>(() => api.getStoredUser());
   const [models, setModels] = useState<AIModelInfo[]>(DEFAULT_MODELS);
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [activeConversationId, setActiveConversationId] = useState<string | null>(null);
@@ -63,6 +68,17 @@ export function App() {
   useEffect(() => {
     const init = async () => {
       try {
+        // Validate stored session
+        const token = api.getStoredToken();
+        if (token) {
+          api.getMe()
+            .then((me) => setCurrentUser(me))
+            .catch(() => {
+              api.setAuthSession(null, null);
+              setCurrentUser(null);
+            });
+        }
+
         const [modelsRes, convsRes, statusRes, promptsRes] = await Promise.all([
           api.getModels().catch(() => []),
           api.getConversations().catch(() => []),
@@ -89,6 +105,16 @@ export function App() {
     };
     init();
   }, []);
+
+  const handleAuthSuccess = (user: User) => {
+    setCurrentUser(user);
+    setActiveView('chat');
+  };
+
+  const handleSignOut = async () => {
+    await api.signOut();
+    setCurrentUser(null);
+  };
 
   // Keyboard shortcut listener (Ctrl+N for new chat)
   useEffect(() => {
@@ -176,10 +202,15 @@ export function App() {
   };
 
   const handleSendMessage = async (content: string, attachments?: any[], modelOverride?: string) => {
-    let targetModelId = modelOverride || selectedModelId;
+    const isImagePrompt = isImageGenerationIntent(content);
+    let targetModelId = modelOverride || (isImagePrompt ? POLLINATIONS_MODEL_ID : selectedModelId);
+
+    if (isImagePrompt && selectedModelId !== POLLINATIONS_MODEL_ID) {
+      setSelectedModelId(POLLINATIONS_MODEL_ID);
+    }
 
     // Smart auto-routing logic if enabled and no manual override
-    if (isAutoRouteEnabled && !modelOverride) {
+    if (isAutoRouteEnabled && !modelOverride && !isImagePrompt) {
       try {
         const rec = await api.getRouteRecommendation(content);
         targetModelId = rec.recommendedModelId;
@@ -269,7 +300,7 @@ export function App() {
             id: 'm-' + Date.now() + '-asst',
             role: 'assistant',
             content: doneEvent.content,
-            modelId: targetModelId,
+            modelId: doneEvent.modelId || targetModelId,
             timestamp: Date.now(),
             metrics: doneEvent.metrics,
             thinking: doneEvent.thinking || undefined,
@@ -366,7 +397,7 @@ export function App() {
   };
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-charcoal-950 text-charcoal-100 font-sans">
+    <div className="flex h-screen w-screen overflow-hidden bg-black text-white font-sans">
       {/* Desktop Sidebar */}
       <div className="hidden md:flex flex-shrink-0">
         <Sidebar
@@ -384,6 +415,8 @@ export function App() {
           isDarkMode={isDarkMode}
           onToggleTheme={() => setIsDarkMode(!isDarkMode)}
           onOpenSettings={() => setIsSettingsOpen(true)}
+          currentUser={currentUser}
+          onOpenAuth={() => setActiveView('auth')}
         />
       </div>
 
@@ -391,10 +424,10 @@ export function App() {
       {isMobileSidebarOpen && (
         <div className="fixed inset-0 z-50 flex md:hidden">
           <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
             onClick={() => setIsMobileSidebarOpen(false)}
           />
-          <div className="relative w-72 max-w-[85vw] h-full bg-charcoal-950 z-10 shadow-2xl">
+          <div className="relative w-72 max-w-[85vw] h-full bg-black z-10 shadow-2xl">
             <Sidebar
               conversations={conversations}
               activeConversationId={activeConversationId}
@@ -422,13 +455,18 @@ export function App() {
                 setIsSettingsOpen(true);
                 setIsMobileSidebarOpen(false);
               }}
+              currentUser={currentUser}
+              onOpenAuth={() => {
+                setActiveView('auth');
+                setIsMobileSidebarOpen(false);
+              }}
             />
           </div>
         </div>
       )}
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
+      <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden bg-black">
         {/* Top Navbar */}
         <Navbar
           activeView={activeView}
@@ -441,10 +479,21 @@ export function App() {
           isAutoRouteEnabled={isAutoRouteEnabled}
           onToggleAutoRoute={() => setIsAutoRouteEnabled(!isAutoRouteEnabled)}
           onToggleMobileSidebar={() => setIsMobileSidebarOpen(true)}
+          currentUser={currentUser}
+          onOpenAuth={() => setActiveView('auth')}
         />
 
         {/* View Switcher */}
-        <main className="flex-1 flex overflow-hidden">
+        <main className="flex-1 flex overflow-hidden bg-black">
+          {activeView === 'auth' && (
+            <AuthView
+              currentUser={currentUser}
+              onAuthSuccess={handleAuthSuccess}
+              onSignOut={handleSignOut}
+              onNavigateToChat={() => setActiveView('chat')}
+            />
+          )}
+
           {activeView === 'chat' && (
             <ChatView
               messages={activeConversation?.messages || []}
@@ -500,7 +549,7 @@ export function App() {
             <div className="flex-1 flex items-center justify-center p-4">
               <button
                 onClick={() => setIsSettingsOpen(true)}
-                className="px-6 py-3 rounded-2xl bg-primary hover:bg-primary-dark text-white font-semibold shadow-glow"
+                className="px-6 py-3 rounded-2xl bg-primary hover:bg-primary-hover active:bg-primary-dark text-white font-semibold shadow-glow transition-all"
               >
                 Open API Keys & Settings
               </button>

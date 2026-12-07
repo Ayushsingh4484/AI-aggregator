@@ -1,9 +1,27 @@
 import { RouteRecommendation, ModelCategory } from '../types.js';
 import { SUPPORTED_MODELS, estimateTokenCount } from './costCalculator.js';
+import { detectImageCommand } from './imageGenerator.js';
 
 export function routePrompt(prompt: string, requestedPreference?: 'speed' | 'quality' | 'cost' | 'auto'): RouteRecommendation {
   const text = prompt.toLowerCase();
   const tokenCount = estimateTokenCount(prompt);
+
+  // Route image generation commands and image-creation prompts directly to Pollinations Flux
+  if (detectImageCommand(prompt).isImageRequest) {
+    const pollinations = SUPPORTED_MODELS.find(m => m.id === 'pollinations-flux')!;
+    return {
+      recommendedModelId: pollinations.id,
+      modelName: pollinations.name,
+      provider: pollinations.provider,
+      category: 'image',
+      confidence: 0.99,
+      reasoning: 'Detected an image generation request. Routing directly to Pollinations.ai (FLUX) using your configured image generation API key.',
+      alternatives: [
+        { modelId: 'gpt-4o', modelName: 'GPT-4o (Omni)', reason: 'Text & prompt refinement.' }
+      ],
+      estimatedTokens: tokenCount
+    };
+  }
 
   // Feature detection patterns
   const isCoding = /(```|\bdef\b|\bfunction\b|\bconst\b|\bclass\b|\bimport\b|\bsql\b|\bquery\b|\bselect\b|\bpostgres\b|\bapi\b|\bendpoint\b|\bdebug\b|\berror\b|\bexception\b|\btypescript\b|\bpython\b|\bjavascript\b|\breact\b|\brefactor\b|\bunit test\b)/i.test(prompt);

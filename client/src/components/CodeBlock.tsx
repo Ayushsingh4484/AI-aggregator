@@ -27,12 +27,12 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({ language = 'text', value }
   };
 
   return (
-    <div className="relative my-4 rounded-xl border border-charcoal-700/60 bg-charcoal-950 overflow-hidden shadow-subtle group">
+    <div className="relative my-4 rounded-xl border border-border bg-[#0D0D0D] overflow-hidden shadow-subtle group">
       {/* Code Header Bar */}
-      <div className="flex items-center justify-between px-4 py-2 border-b border-charcoal-800/80 bg-charcoal-900/90 text-xs text-charcoal-400 select-none">
+      <div className="flex items-center justify-between px-4 py-2 border-b border-border bg-card/90 text-xs text-neutral-400 select-none">
         <div className="flex items-center space-x-2">
           <Terminal className="w-3.5 h-3.5 text-primary" />
-          <span className="font-mono uppercase tracking-wider text-[11px] font-semibold text-charcoal-300">
+          <span className="font-mono uppercase tracking-wider text-[11px] font-semibold text-neutral-300">
             {language}
           </span>
         </div>
@@ -40,13 +40,13 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({ language = 'text', value }
           <button
             onClick={handleDownload}
             title="Download snippet"
-            className="p-1.5 hover:bg-charcoal-800 rounded-md text-charcoal-400 hover:text-charcoal-200 transition-colors"
+            className="p-1.5 hover:bg-secondary rounded-md text-neutral-400 hover:text-white transition-colors cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={handleCopy}
-            className="flex items-center space-x-1.5 py-1 px-2.5 rounded-md hover:bg-charcoal-800 text-charcoal-300 hover:text-white transition-colors"
+            className="flex items-center space-x-1.5 py-1 px-2.5 rounded-md hover:bg-secondary text-neutral-300 hover:text-white transition-colors cursor-pointer"
           >
             {copied ? (
               <>
@@ -64,7 +64,7 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({ language = 'text', value }
       </div>
 
       {/* Code Content */}
-      <div className="p-4 overflow-x-auto text-[13px] font-mono leading-relaxed text-charcoal-200">
+      <div className="p-4 overflow-x-auto text-[13px] font-mono leading-relaxed text-neutral-200">
         <pre className="!bg-transparent !p-0 !m-0">
           <code>{value}</code>
         </pre>

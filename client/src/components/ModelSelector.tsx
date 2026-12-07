@@ -52,6 +52,7 @@ export const ModelSelector: React.FC<ModelSelectorProps> = ({
     google: { color: 'bg-blue-500/20 text-blue-300 border-blue-500/30', label: 'Google' },
     groq: { color: 'bg-orange-500/20 text-orange-300 border-orange-500/30', label: 'Groq LPU' },
     deepseek: { color: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30', label: 'DeepSeek' },
+    pollinations: { color: 'bg-pink-500/20 text-pink-300 border-pink-500/30', label: 'Pollinations' },
   };
 
   const filteredModels = models.filter((m) => {
@@ -73,7 +74,7 @@ export const ModelSelector: React.FC<ModelSelectorProps> = ({
       {/* Trigger Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`flex items-center space-x-2.5 rounded-xl border border-charcoal-700/70 bg-charcoal-900/90 hover:bg-charcoal-800/90 text-charcoal-100 transition-all shadow-subtle ${
+        className={`flex items-center space-x-2.5 rounded-xl border border-[#2A2A2A] bg-[#181818] hover:bg-[#202020] hover:border-[#E50914]/50 text-white transition-all shadow-subtle ${
           compact ? 'px-2.5 py-1.5 text-xs' : 'px-3.5 py-2 text-sm'
         }`}
       >
@@ -82,7 +83,7 @@ export const ModelSelector: React.FC<ModelSelectorProps> = ({
             className={`w-2 h-2 rounded-full ${
               isModelKeyConfigured(selectedModel.provider)
                 ? 'bg-emerald-400 ring-2 ring-emerald-400/20'
-                : 'bg-amber-400 ring-2 ring-amber-400/20'
+                : 'bg-[#E50914] ring-2 ring-[#E50914]/20'
             }`}
             title={
               isModelKeyConfigured(selectedModel.provider)
@@ -90,17 +91,17 @@ export const ModelSelector: React.FC<ModelSelectorProps> = ({
                 : 'Sandbox Simulation Mode'
             }
           />
-          <span className="font-semibold">{selectedModel.name}</span>
+          <span className="font-semibold text-white">{selectedModel.name}</span>
         </div>
 
         {selectedModel.badge && !compact && (
-          <span className="hidden sm:inline-block text-[10px] px-2 py-0.5 rounded-md font-medium bg-charcoal-800 text-charcoal-300 border border-charcoal-700">
+          <span className="hidden sm:inline-block text-[10px] px-2 py-0.5 rounded-md font-medium bg-[#111111] text-[#A0A0A0] border border-[#2A2A2A]">
             {selectedModel.badge}
           </span>
         )}
 
         <ChevronDown
-          className={`w-4 h-4 text-charcoal-400 transition-transform ${
+          className={`w-4 h-4 text-[#A0A0A0] transition-transform ${
             isOpen ? 'rotate-180' : ''
           }`}
         />
@@ -108,29 +109,29 @@ export const ModelSelector: React.FC<ModelSelectorProps> = ({
 
       {/* Dropdown Menu */}
       {isOpen && (
-        <div className="absolute left-0 top-full mt-2 w-[340px] sm:w-[420px] rounded-2xl bg-charcoal-900/95 backdrop-blur-xl border border-charcoal-700/80 shadow-elevated p-3 z-50 animate-slide-up">
+        <div className="absolute left-0 top-full mt-2 w-[340px] sm:w-[420px] rounded-2xl bg-[#181818] backdrop-blur-xl border border-[#2A2A2A] shadow-elevated p-3 z-50 animate-slide-up">
           {/* Header Search & Filter */}
           <div className="relative mb-2.5">
-            <Search className="absolute left-3 top-2.5 w-3.5 h-3.5 text-charcoal-400" />
+            <Search className="absolute left-3 top-2.5 w-3.5 h-3.5 text-[#737373]" />
             <input
               type="text"
               placeholder="Search models or providers..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-charcoal-950 border border-charcoal-800 text-xs text-charcoal-200 placeholder-charcoal-500 focus:outline-none focus:border-primary"
+              className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-black border border-[#2A2A2A] text-xs text-white placeholder-[#737373] focus:outline-none focus:border-primary"
             />
           </div>
 
           {/* Category Pills */}
           <div className="flex items-center space-x-1 mb-2.5 overflow-x-auto pb-1 text-[11px]">
-            {['all', 'coding', 'reasoning', 'writing', 'fast', 'research'].map((cat) => (
+            {['all', 'image', 'coding', 'reasoning', 'writing', 'fast', 'research'].map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-2.5 py-1 rounded-md capitalize transition-colors font-medium whitespace-nowrap ${
+                className={`px-2.5 py-1 rounded-md capitalize transition-all font-medium whitespace-nowrap ${
                   activeCategory === cat
-                    ? 'bg-primary text-white'
-                    : 'bg-charcoal-800 text-charcoal-400 hover:text-charcoal-200 hover:bg-charcoal-700'
+                    ? 'bg-primary text-white shadow-glow-sm'
+                    : 'bg-[#111111] text-[#A0A0A0] hover:text-white hover:bg-[#202020]'
                 }`}
               >
                 {cat}
@@ -144,7 +145,7 @@ export const ModelSelector: React.FC<ModelSelectorProps> = ({
               const isSelected = m.id === selectedModelId;
               const hasKey = isModelKeyConfigured(m.provider);
               const pInfo = providerIcons[m.provider] || {
-                color: 'bg-charcoal-800 text-charcoal-300 border-charcoal-700',
+                color: 'bg-[#111111] text-[#A0A0A0] border-[#2A2A2A]',
                 label: m.provider,
               };
 
@@ -157,8 +158,8 @@ export const ModelSelector: React.FC<ModelSelectorProps> = ({
                   }}
                   className={`p-2.5 rounded-xl border transition-all cursor-pointer flex flex-col gap-1.5 ${
                     isSelected
-                      ? 'bg-charcoal-800/90 border-primary/50 ring-1 ring-primary/20'
-                      : 'bg-charcoal-950/60 border-charcoal-800/60 hover:bg-charcoal-800/50 hover:border-charcoal-700'
+                      ? 'bg-[#202020] border-primary/60 ring-1 ring-primary/30 shadow-subtle'
+                      : 'bg-[#111111] border-[#2A2A2A] hover:bg-[#181818] hover:border-[#383838]'
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -168,7 +169,7 @@ export const ModelSelector: React.FC<ModelSelectorProps> = ({
                       >
                         {pInfo.label}
                       </span>
-                      <span className="font-semibold text-xs text-charcoal-100">
+                      <span className="font-semibold text-xs text-white">
                         {m.name}
                       </span>
                       {hasKey ? (
@@ -180,28 +181,28 @@ export const ModelSelector: React.FC<ModelSelectorProps> = ({
                         </span>
                       ) : (
                         <span
-                          className="text-[10px] text-amber-400/90 font-medium bg-amber-400/10 px-1.5 py-0.2 rounded"
+                          className="text-[10px] text-[#FF4D58] font-medium bg-[#E50914]/10 px-1.5 py-0.2 rounded border border-[#E50914]/20"
                           title="Simulated Sandbox (Add API key in Settings)"
                         >
                           Sandbox
                         </span>
                       )}
                     </div>
-                    {isSelected && <Check className="w-4 h-4 text-primary" />}
+                    {isSelected && <Check className="w-4 h-4 text-[#E50914]" />}
                   </div>
 
-                  <p className="text-[11px] text-charcoal-400 line-clamp-1">
+                  <p className="text-[11px] text-[#A0A0A0] line-clamp-1">
                     {m.description}
                   </p>
 
                   {/* Spec Row */}
-                  <div className="flex items-center justify-between text-[10px] text-charcoal-400 font-mono pt-1 border-t border-charcoal-800/40">
+                  <div className="flex items-center justify-between text-[10px] text-[#A0A0A0] font-mono pt-1 border-t border-[#2A2A2A]">
                     <div className="flex items-center space-x-2.5">
                       <span>Ctx: {(m.contextWindow / 1000).toLocaleString()}k</span>
                       <span>Speed: {m.speedScore}/10</span>
                       <span>Intel: {m.intelligenceScore}/10</span>
                     </div>
-                    <div className="text-emerald-400/80">
+                    <div className="text-[#FF4D58]">
                       ${m.inputCostPer1M} / 1M in
                     </div>
                   </div>
@@ -211,7 +212,7 @@ export const ModelSelector: React.FC<ModelSelectorProps> = ({
           </div>
 
           {/* Footer with Settings Shortcut */}
-          <div className="mt-2.5 pt-2 border-t border-charcoal-800/80 flex items-center justify-between text-[11px] text-charcoal-400">
+          <div className="mt-2.5 pt-2 border-t border-[#2A2A2A] flex items-center justify-between text-[11px] text-[#A0A0A0]">
             <span>Keys configured in Settings</span>
             {onOpenSettings && (
               <button
@@ -219,7 +220,7 @@ export const ModelSelector: React.FC<ModelSelectorProps> = ({
                   setIsOpen(false);
                   onOpenSettings();
                 }}
-                className="text-primary hover:underline flex items-center space-x-1"
+                className="text-[#E50914] hover:text-[#FF4D58] hover:underline flex items-center space-x-1 font-medium transition-colors"
               >
                 <Key className="w-3 h-3" />
                 <span>Manage API Keys</span>

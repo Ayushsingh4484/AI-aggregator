@@ -53,15 +53,15 @@ export const UsageDashboard: React.FC = () => {
   };
 
   const providerColors: Record<string, string> = {
-    anthropic: 'bg-amber-500 text-amber-400',
-    openai: 'bg-emerald-500 text-emerald-400',
-    google: 'bg-blue-500 text-blue-400',
-    groq: 'bg-orange-500 text-orange-400',
-    deepseek: 'bg-cyan-500 text-cyan-400',
+    anthropic: 'bg-primary text-primary',
+    openai: 'bg-red-600 text-red-400',
+    google: 'bg-red-500 text-red-400',
+    groq: 'bg-primary-dark text-red-300',
+    deepseek: 'bg-red-700 text-red-200',
   };
 
   return (
-    <div className="flex-1 flex flex-col h-full bg-charcoal-900/60 overflow-y-auto p-4 md:p-8">
+    <div className="flex-1 flex flex-col h-full bg-black overflow-y-auto p-4 md:p-8">
       <div className="max-w-5xl mx-auto w-full">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
@@ -73,7 +73,7 @@ export const UsageDashboard: React.FC = () => {
             <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
               Usage & Cost Analytics
             </h2>
-            <p className="text-xs md:text-sm text-charcoal-400 mt-1">
+            <p className="text-xs md:text-sm text-neutral-400 mt-1">
               Audit token consumption, provider expenditure, and sub-second latency across all connected models.
             </p>
           </div>
@@ -81,7 +81,7 @@ export const UsageDashboard: React.FC = () => {
           <div className="flex items-center space-x-2">
             <button
               onClick={loadData}
-              className="p-2.5 rounded-xl bg-charcoal-900 hover:bg-charcoal-800 text-charcoal-300 hover:text-white border border-charcoal-750 transition-colors"
+              className="p-2.5 rounded-xl bg-card hover:bg-secondary text-neutral-300 hover:text-white border border-border transition-colors cursor-pointer"
               title="Refresh Analytics"
             >
               <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
@@ -89,7 +89,7 @@ export const UsageDashboard: React.FC = () => {
 
             <button
               onClick={handleExportCSV}
-              className="flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-charcoal-900 hover:bg-charcoal-800 text-charcoal-200 hover:text-white border border-charcoal-750 text-xs font-semibold shadow-subtle transition-all"
+              className="flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-card hover:bg-secondary text-neutral-200 hover:text-white border border-border text-xs font-semibold shadow-subtle transition-all cursor-pointer"
             >
               <Download className="w-4 h-4 text-primary" />
               <span>Export CSV</span>
@@ -99,62 +99,62 @@ export const UsageDashboard: React.FC = () => {
 
         {/* 4 Summary Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          <div className="rounded-2xl bg-charcoal-950 border border-charcoal-800 p-4 shadow-elevated">
-            <div className="flex items-center justify-between text-xs text-charcoal-400 mb-2">
+          <div className="rounded-2xl bg-card border border-border p-4 shadow-elevated">
+            <div className="flex items-center justify-between text-xs text-neutral-400 mb-2">
               <span>Total API Queries</span>
-              <Layers className="w-4 h-4 text-purple-400" />
+              <Layers className="w-4 h-4 text-primary" />
             </div>
             <div className="text-2xl font-bold text-white font-mono">
               {data?.summary.totalRequests.toLocaleString() || '0'}
             </div>
-            <div className="text-[11px] text-charcoal-500 mt-1">
+            <div className="text-[11px] text-neutral-500 mt-1">
               Multi-model executions
             </div>
           </div>
 
-          <div className="rounded-2xl bg-charcoal-950 border border-charcoal-800 p-4 shadow-elevated">
-            <div className="flex items-center justify-between text-xs text-charcoal-400 mb-2">
+          <div className="rounded-2xl bg-card border border-border p-4 shadow-elevated">
+            <div className="flex items-center justify-between text-xs text-neutral-400 mb-2">
               <span>Tokens Processed</span>
-              <Zap className="w-4 h-4 text-amber-400" />
+              <Zap className="w-4 h-4 text-primary" />
             </div>
             <div className="text-2xl font-bold text-white font-mono">
               {((data?.summary.totalInputTokens || 0) + (data?.summary.totalOutputTokens || 0)).toLocaleString()}
             </div>
-            <div className="text-[11px] text-charcoal-500 mt-1">
+            <div className="text-[11px] text-neutral-500 mt-1">
               {data?.summary.totalInputTokens.toLocaleString()} in • {data?.summary.totalOutputTokens.toLocaleString()} out
             </div>
           </div>
 
-          <div className="rounded-2xl bg-charcoal-950 border border-charcoal-800 p-4 shadow-elevated">
-            <div className="flex items-center justify-between text-xs text-charcoal-400 mb-2">
+          <div className="rounded-2xl bg-card border border-border p-4 shadow-elevated">
+            <div className="flex items-center justify-between text-xs text-neutral-400 mb-2">
               <span>Estimated Cost</span>
-              <Coins className="w-4 h-4 text-emerald-400" />
+              <Coins className="w-4 h-4 text-primary" />
             </div>
-            <div className="text-2xl font-bold text-emerald-400 font-mono">
+            <div className="text-2xl font-bold text-white font-mono">
               ${data?.summary.totalCostUSD.toFixed(4) || '0.0000'}
             </div>
-            <div className="text-[11px] text-emerald-500/80 mt-1 flex items-center space-x-1">
-              <TrendingDown className="w-3 h-3" />
+            <div className="text-[11px] text-primary/90 mt-1 flex items-center space-x-1">
+              <TrendingDown className="w-3 h-3 text-primary" />
               <span>Smart routing saves ~38%</span>
             </div>
           </div>
 
-          <div className="rounded-2xl bg-charcoal-950 border border-charcoal-800 p-4 shadow-elevated">
-            <div className="flex items-center justify-between text-xs text-charcoal-400 mb-2">
+          <div className="rounded-2xl bg-card border border-border p-4 shadow-elevated">
+            <div className="flex items-center justify-between text-xs text-neutral-400 mb-2">
               <span>Avg Latency</span>
-              <Clock className="w-4 h-4 text-blue-400" />
+              <Clock className="w-4 h-4 text-primary" />
             </div>
             <div className="text-2xl font-bold text-white font-mono">
               {data?.summary.avgLatencyMs || '0'}ms
             </div>
-            <div className="text-[11px] text-charcoal-500 mt-1">
+            <div className="text-[11px] text-neutral-500 mt-1">
               Groq LPU: sub-250ms
             </div>
           </div>
         </div>
 
         {/* Provider Breakdown */}
-        <div className="rounded-2xl bg-charcoal-950 border border-charcoal-800 p-5 shadow-elevated mb-6">
+        <div className="rounded-2xl bg-card border border-border p-5 shadow-elevated mb-6">
           <h3 className="text-sm font-bold text-white mb-4">
             Provider Token & Cost Distribution
           </h3>
@@ -169,20 +169,20 @@ export const UsageDashboard: React.FC = () => {
                 <div key={prov} className="space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
                     <div className="flex items-center space-x-2">
-                      <span className="font-semibold text-charcoal-200 uppercase font-mono text-[11px]">
+                      <span className="font-semibold text-neutral-200 uppercase font-mono text-[11px]">
                         {prov}
                       </span>
-                      <span className="text-charcoal-500 text-[11px]">
+                      <span className="text-neutral-500 text-[11px]">
                         ({stats.requests} requests)
                       </span>
                     </div>
                     <div className="flex items-center space-x-3 font-mono text-[11px]">
-                      <span className="text-charcoal-400">{stats.tokens.toLocaleString()} tok</span>
-                      <span className="text-emerald-400 font-semibold">${stats.cost.toFixed(4)}</span>
-                      <span className="text-charcoal-500 w-8 text-right">{percentage}%</span>
+                      <span className="text-neutral-400">{stats.tokens.toLocaleString()} tok</span>
+                      <span className="text-white font-semibold">${stats.cost.toFixed(4)}</span>
+                      <span className="text-neutral-500 w-8 text-right">{percentage}%</span>
                     </div>
                   </div>
-                  <div className="w-full h-2 rounded-full bg-charcoal-900 overflow-hidden">
+                  <div className="w-full h-2 rounded-full bg-secondary overflow-hidden border border-border/50">
                     <div
                       className={`h-full rounded-full transition-all duration-500 ${colorInfo.split(' ')[0]}`}
                       style={{ width: `${Math.max(percentage, stats.requests > 0 ? 3 : 0)}%` }}
@@ -195,7 +195,7 @@ export const UsageDashboard: React.FC = () => {
         </div>
 
         {/* Recent Requests Audit Table */}
-        <div className="rounded-2xl bg-charcoal-950 border border-charcoal-800 p-5 shadow-elevated overflow-hidden">
+        <div className="rounded-2xl bg-card border border-border p-5 shadow-elevated overflow-hidden">
           <h3 className="text-sm font-bold text-white mb-4">
             Recent Telemetry Audit Log
           </h3>
@@ -203,7 +203,7 @@ export const UsageDashboard: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs font-mono">
               <thead>
-                <tr className="border-b border-charcoal-800 text-[10px] text-charcoal-500 uppercase tracking-wider">
+                <tr className="border-b border-border text-[10px] text-neutral-500 uppercase tracking-wider">
                   <th className="pb-3 font-semibold">Timestamp</th>
                   <th className="pb-3 font-semibold">Model</th>
                   <th className="pb-3 font-semibold">Provider</th>
@@ -212,17 +212,17 @@ export const UsageDashboard: React.FC = () => {
                   <th className="pb-3 font-semibold text-right">Cost (USD)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-charcoal-800/60 text-charcoal-300">
+              <tbody className="divide-y divide-border text-neutral-300">
                 {data?.recentLogs && data.recentLogs.length > 0 ? (
                   data.recentLogs.slice(0, 15).map((log) => (
-                    <tr key={log.id} className="hover:bg-charcoal-900/40">
-                      <td className="py-2.5 text-charcoal-400">
+                    <tr key={log.id} className="hover:bg-secondary/40 transition-colors">
+                      <td className="py-2.5 text-neutral-400">
                         {new Date(log.timestamp).toLocaleTimeString()}
                       </td>
-                      <td className="py-2.5 font-sans font-semibold text-charcoal-200">
+                      <td className="py-2.5 font-sans font-semibold text-white">
                         {log.modelId}
                       </td>
-                      <td className="py-2.5 uppercase text-[11px] text-charcoal-400">
+                      <td className="py-2.5 uppercase text-[11px] text-neutral-400">
                         {log.provider}
                       </td>
                       <td className="py-2.5">
@@ -231,14 +231,14 @@ export const UsageDashboard: React.FC = () => {
                       <td className="py-2.5">
                         {log.latencyMs}ms
                       </td>
-                      <td className="py-2.5 text-right text-emerald-400 font-semibold">
+                      <td className="py-2.5 text-right text-white font-semibold">
                         ${log.costUSD.toFixed(5)}
                       </td>
                     </tr>
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={6} className="text-center py-8 text-charcoal-500 font-sans">
+                    <td colSpan={6} className="text-center py-8 text-neutral-500 font-sans">
                       No usage logs recorded yet. Send prompts in Chat or Arena to see live telemetry!
                     </td>
                   </tr>

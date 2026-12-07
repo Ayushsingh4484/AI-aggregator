@@ -153,6 +153,23 @@ export const SUPPORTED_MODELS: AIModelInfo[] = [
     supportsVision: true,
     supportsStreaming: true,
     supportsThinking: false
+  },
+  {
+    id: 'pollinations-flux',
+    name: 'Pollinations Flux (Image Gen)',
+    provider: 'pollinations',
+    contextWindow: 4000,
+    maxOutputTokens: 1024,
+    inputCostPer1M: 0,
+    outputCostPer1M: 0,
+    speedScore: 8.5,
+    intelligenceScore: 9.2,
+    categories: ['image', 'fast'],
+    description: 'Pollinations.ai FLUX image generation engine. Creates high-resolution images from text prompts.',
+    badge: 'Image Generation',
+    supportsVision: false,
+    supportsStreaming: true,
+    supportsThinking: false
   }
 ];
 
